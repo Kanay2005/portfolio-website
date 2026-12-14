@@ -39,7 +39,7 @@ export const experience: Experience[] = [
     period: "February 2026 - Present",
     tags: ["Python", "PyTorch", "Hugging Face"],
     achievements: [
-      "First-author paper accepted at ALTA 2026: “Unreliable Narrator Framing as a Cost-effective Mechanism for Satire Explanation of Australian and American Satirical News”, with David Y. Liu and Dr. Aditya Joshi.",
+      "First-author paper presented at ALTA 2026: “Unreliable Narrator Framing as a Cost-effective Mechanism for Satire Explanation of Australian and American Satirical News”, with David Y. Liu and Dr. Aditya Joshi.",
       "Built a 1,000-article benchmark of Australian (The Betoota Advocate) and American (The Onion) satirical news to test whether Large Language Models can explain satire that depends on recent, local context.",
       "Designed an “unreliable narrator” prompting framework grounded in narrative theory that improved judged explanation quality in 16 of 17 model and dataset comparisons (+0.27 to +0.90 on a 5-point scale, all significant), making 7–8B open-weight models a low-cost alternative to frontier models.",
       "Built an LLM-as-judge pipeline scoring six-dimension rubrics across 50+ generation runs on four open-weight and two frontier models, validated against three human annotators (judge correlation 0.44–0.76).",
