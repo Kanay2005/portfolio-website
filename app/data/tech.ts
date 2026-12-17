@@ -28,9 +28,12 @@ export const techLogos = {
   "Node.js": "/tech-logos/nodejs.svg",
   Tailwind: "/tech-logos/tailwind.webp",
   OpenCV: "/tech-logos/opencv.webp",
+  "Spring Boot": "/tech-logos/springboot.svg",
 
   // Tools and platforms
   AWS: null,
+  Kubernetes: "/tech-logos/kubernetes.svg",
+  Helm: "/tech-logos/helm.svg",
   Terraform: "/tech-logos/terraform.svg",
   Docker: "/tech-logos/docker.svg",
   "GitHub Actions": "/tech-logos/github-actions.svg",
@@ -74,6 +77,7 @@ export const skillGroups: SkillGroup[] = [
       "Hugging Face",
       "scikit-learn",
       "pandas",
+      "Spring Boot",
       "Angular",
       "React",
       "Next.js",
@@ -86,6 +90,8 @@ export const skillGroups: SkillGroup[] = [
     title: "Tools and Platforms",
     skills: [
       "AWS",
+      "Kubernetes",
+      "Helm",
       "Terraform",
       "Docker",
       "GitHub Actions",

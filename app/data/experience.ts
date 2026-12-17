@@ -15,9 +15,12 @@ export const experience: Experience[] = [
     period: "May 2026 - Present",
     tags: [
       "Java",
+      "Spring Boot",
       "TypeScript",
       "Angular",
       "Python",
+      "Kubernetes",
+      "Helm",
       "Terraform",
       "AWS",
       "Docker",
