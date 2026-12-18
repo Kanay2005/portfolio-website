@@ -1,67 +1,44 @@
 export interface Project {
   title: string;
-  /** Context line under the title: role, client, or year. */
-  context?: string;
-  description: string;
-  /** The one number that sells it. Featured projects only. */
-  metric?: string;
+  year?: string;
+  /** One or two plain sentences. */
+  text: string;
   image?: string;
-  tags: string[];
   /** Omitted when there is nothing public to link to. */
   link?: string;
-  year?: string;
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    title: "Ray tracing engine in Rust",
-    context: "Personal project · 2025",
-    description:
-      "A multithreaded path tracer written from scratch, with physically based metals and glass, texture mapping and a depth-of-field camera.",
-    metric: "7.16× faster on 16 cores",
+    title: "Ray tracer in Rust",
+    year: "2025",
+    text: "A multithreaded path tracer written from scratch. It renders metal, glass and textures, and runs about 7 times faster on 16 cores than on one.",
     image: "/raytracing.webp",
-    tags: ["Rust", "Concurrency"],
     link: "https://github.com/Kanay2005/ray-tracing",
-    featured: true,
   },
   {
-    title: "Autonomous Tetris agent",
-    context: "Personal project",
-    description:
-      "A computer vision pipeline that reads the screen in real time and picks the best placement for every piece.",
-    metric: "40 lines in 15 seconds, top 3 on global leaderboards",
+    title: "Tetris bot",
+    text: "It reads the game screen with OpenCV and decides where each piece goes. It cleared 40 lines in 15 seconds, which put it in the top 3 on the global leaderboard.",
     image: "/tetrio.webp",
-    tags: ["Python", "OpenCV"],
-    featured: true,
   },
   {
-    title: "Job ad extractor",
-    context: "Industry project for SEEK · 2025",
-    description:
-      "Compared three ways to extract numbers from job ads, then fine-tuned Pythia-160m with custom prediction heads on a dataset I helped annotate.",
-    metric: "95%+ lower error than the scikit-learn baseline",
+    title: "Job ad extractor for SEEK",
+    year: "2025",
+    text: "An industry project where we compared three ways of pulling numbers out of job ads. My fine-tuned Pythia-160m model cut the error by over 95% compared with the baseline.",
     image: "/nlpProject.webp",
-    tags: ["Python", "PyTorch", "Hugging Face"],
-    featured: true,
   },
   {
     title: "LedgerMind",
-    description:
-      "AI tax-deduction app with receipt extraction and ATO-grounded RAG. Led a 6-person capstone team.",
-    tags: ["Python", "React", "PostgreSQL"],
     year: "2025",
+    text: "A tax deduction app that reads receipts and checks claims against ATO guidance. I led the six-person team for our capstone.",
   },
   {
-    title: "Health tracking app",
-    description:
-      "Calorie tracker with a Gemini food-to-calorie estimator, built in a 48-hour hackathon.",
-    tags: ["React", "Next.js"],
+    title: "Calorie tracker",
+    text: "Estimates the calories in what you ate using Gemini. Built in a 48-hour hackathon.",
   },
   {
     title: "This website",
-    description: "Next.js static export on GitHub Pages, linted and type checked in CI.",
-    tags: ["Next.js", "Tailwind"],
+    text: "A static Next.js site on GitHub Pages.",
     link: "https://github.com/Kanay2005/portfolio-website",
   },
 ];

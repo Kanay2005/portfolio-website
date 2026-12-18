@@ -8,9 +8,9 @@
   --bg: #fafaf7;
   --surface: #f2f1ec;
   --text: #1b1b18;
-  --muted: #6b6a63;
+  --muted: #706f68;
   --border: #e4e2da;
-  --accent: #0f766e;
+  --accent: #1b1b18;
   color-scheme: light;
 }
 
@@ -20,7 +20,7 @@
   --text: #e8e6e1;
   --muted: #9a988f;
   --border: #2a2d2b;
-  --accent: #5ec4b6;
+  --accent: #e8e6e1;
   color-scheme: dark;
 }
 
@@ -33,7 +33,6 @@
   --color-accent: var(--accent);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
@@ -48,7 +47,7 @@ body {
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  background-color: color-mix(in srgb, var(--text) 15%, transparent);
 }
 
 :focus-visible {

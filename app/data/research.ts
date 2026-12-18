@@ -20,7 +20,7 @@ export const papers: Paper[] = [
     venue: "ALTA 2026",
     note: "First author",
     summary:
-      "Asking a model to read satire as an unreliable narrator improved explanation quality in 16 of 17 comparisons, letting 7–8B open models stand in for frontier ones.",
+      "We asked models to read a satirical article as if an unreliable narrator wrote it. Their explanations got better in 16 of 17 comparisons, enough for small open models of 7 to 8 billion parameters to stand in for much larger ones.",
     image: "/paper-narrator-framing.webp",
     imageAlt:
       "Figure from the paper: a Betoota Advocate article mapped to its satire target, unreliable narrator and implied author",
@@ -32,6 +32,6 @@ export const papers: Paper[] = [
   },
 ];
 
-/** One-line context for the research benchmark, shown under the papers. */
+/** Shown under the paper. */
 export const researchNote =
-  "Honours thesis at UNSW, supervised by Dr. Aditya Joshi. Built on a new 1,000-article benchmark of Australian (The Betoota Advocate) and American (The Onion) satire, with an LLM-as-judge pipeline checked against three human annotators.";
+  "It came out of my honours thesis, where we built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.";

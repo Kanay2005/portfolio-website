@@ -28,10 +28,10 @@ Page content is data, not markup — everything lives in `app/data/`:
 
 | File            | Contents                                                  |
 | --------------- | --------------------------------------------------------- |
-| `site.ts`       | Name, pitch, status line, About text, links, nav items    |
+| `site.ts`       | Name, intro paragraphs and links                          |
 | `research.ts`   | Papers (title, authors, venue, links, figure)             |
-| `experience.ts` | Roles, a short summary and up to three achievements each  |
-| `projects.ts`   | Projects; `featured: true` ones get a row with a picture  |
+| `experience.ts` | Work and study, a sentence or two each                    |
+| `projects.ts`   | Projects; ones with an `image` show a picture beside them |
 
 Colours live as CSS variables in `app/globals.css` (`:root` for light, `.dark`
 for dark) and are exposed to Tailwind as `bg`, `surface`, `text`, `muted`,

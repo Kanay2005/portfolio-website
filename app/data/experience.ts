@@ -1,45 +1,34 @@
 export interface Experience {
+  place: string;
   role: string;
-  company: string;
   period: string;
-  summary?: string;
-  /** Kept to three: the résumé has the full list. */
-  achievements: string[];
-  tags?: string[];
-  /** In-page link, e.g. to the Research section. */
-  link?: { label: string; href: string };
+  /** A sentence or two, written as prose rather than bullet points. */
+  text: string;
 }
 
 export const experience: Experience[] = [
   {
-    role: "Software Engineer Intern",
-    company: "ResMed",
-    period: "May 2026 – Now",
-    summary:
-      "Digital Platform Engineering. A cloud platform that about 18 product and testing teams use to simulate ResMed's connected CPAP and ventilator devices.",
-    achievements: [
-      "Shipped 40+ features, fixes and migrations across a Java REST API, an Angular portal, data generation engines and a Python MCP server.",
-      "Built simulation support for a next-generation connected device launch, from remote-settings acknowledgement to schema-aware IoT routing.",
-      "Moved the portal and API from ECS to shared Kubernetes (EKS) and 10+ services in US and China regions onto Envoy Gateway.",
-    ],
-    tags: ["Java", "TypeScript", "Angular", "Python", "Kubernetes", "Terraform", "AWS"],
+    place: "ResMed",
+    role: "Software engineering intern",
+    period: "May 2026 to now",
+    text: "I work on the platform that ResMed's product and testing teams use to simulate their connected CPAP and ventilator devices. So far I've shipped over 40 changes across the Java API, the Angular portal and a Python MCP server, and helped move the portal and API from ECS onto shared Kubernetes.",
   },
   {
-    role: "Honours Researcher",
-    company: "UNSW Computer Science and Engineering",
-    period: "Feb 2026 – Now",
-    summary:
-      "Thesis on whether language models can explain satire, not just detect it. First-author paper at ALTA 2026.",
-    achievements: [],
-    tags: ["Python", "PyTorch", "Hugging Face"],
-    link: { label: "See research", href: "#research" },
+    place: "UNSW",
+    role: "Honours researcher",
+    period: "Feb 2026 to now",
+    text: "My thesis on explaining satire, which became the paper above.",
   },
   {
-    role: "HSC Maths Tutor",
-    company: "Cluey Learning",
-    period: "Apr 2023 – Now",
-    achievements: [
-      "Tutored 15+ students from Year 9 to Year 12, with an average grade gain of over 20% for long-term students.",
-    ],
+    place: "Cluey Learning",
+    role: "HSC maths tutor",
+    period: "Apr 2023 to now",
+    text: "I've tutored 15 students from Year 9 to Year 12.",
+  },
+  {
+    place: "UNSW",
+    role: "Bachelor of Advanced Computer Science (Honours)",
+    period: "2023 to 2026",
+    text: "WAM 87, Dean's Honours List 2023.",
   },
 ];
