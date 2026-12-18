@@ -7,7 +7,7 @@ export const site = {
   /** Paragraphs under the name. Plain text, first person. */
   intro: [
     "I'm in my last year of Advanced Computer Science (Honours) at UNSW, and I work part time as a software engineering intern at ResMed.",
-    "My honours thesis, supervised by Dr. Aditya Joshi, asks whether language models can explain satire rather than just spot it. Outside of that I play guitar, build Gundam kits and go bouldering.",
+    "My honours thesis, supervised by Dr. Aditya Joshi, asks whether language models can explain satire rather than just spot it.",
   ],
   email: "kanayg@icloud.com",
   linkedin: "https://linkedin.com/in/kanay-gupta",
