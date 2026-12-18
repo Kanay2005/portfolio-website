@@ -18,15 +18,15 @@ export default function Projects() {
               i === 0 ? "sm:col-span-2" : ""
             }`}
           >
-            <div className="overflow-hidden">
+            <div className={`overflow-hidden ${project.imageFit === "contain" ? "bg-white" : ""}`}>
               <AssetImage
                 src={project.image!}
                 alt={`Screenshot of ${project.title}`}
                 width={1200}
                 height={675}
-                className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] ${
+                className={`w-full transition-transform duration-500 group-hover:scale-[1.02] ${
                   i === 0 ? "aspect-[2/1]" : "aspect-[16/10]"
-                }`}
+                } ${project.imageFit === "contain" ? "object-contain p-2" : "object-cover"}`}
               />
             </div>
             <div className="p-6 sm:p-8">
@@ -63,7 +63,7 @@ function ProjectTitle({
   large?: boolean;
 }) {
   return (
-    <h3 className={`font-bold tracking-tight ${large ? "text-2xl" : "text-lg"}`}>
+    <h3 className={`font-display font-bold tracking-tight ${large ? "text-2xl" : "text-lg"}`}>
       {link ? <TextLink href={link} colour="blue">{title}</TextLink> : title}
       {year && <span className="ml-2 text-base font-medium text-muted">{year}</span>}
     </h3>

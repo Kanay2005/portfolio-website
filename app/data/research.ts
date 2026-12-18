@@ -32,6 +32,6 @@ export const papers: Paper[] = [
   },
 ];
 
-/** Shown under the paper. */
+/** Shown inside the paper card, after the summary. */
 export const researchNote =
-  "It came out of my honours thesis, where we built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.";
+  "For the paper, we built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.";

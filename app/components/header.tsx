@@ -13,8 +13,8 @@ export default function Header() {
       <div className="flex justify-end">
         <ThemeToggle />
       </div>
-      <div className="mt-6 flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="text-7xl leading-[0.9] font-extrabold tracking-tighter sm:text-8xl lg:text-9xl">
+      <div className="mt-4 flex flex-col-reverse gap-6 sm:flex-row sm:items-end sm:gap-10">
+        <h1 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tighter sm:text-8xl">
           {words.map((word, i) => (
             <span key={word} className="rise block">
               <span style={{ animationDelay: `${120 + i * 110}ms` }}>{word}</span>
@@ -27,26 +27,26 @@ export default function Header() {
           width={160}
           height={160}
           priority
-          className="h-28 w-28 shrink-0 rounded-full object-cover ring-4 ring-surface sm:h-36 sm:w-36"
+          className="h-24 w-24 shrink-0 rounded-full object-cover sm:mb-2 sm:h-32 sm:w-32"
         />
       </div>
-      <div className="mt-10 max-w-2xl space-y-4 text-xl leading-relaxed">
+      <div className="mt-8 max-w-2xl space-y-4 text-xl leading-relaxed">
         {site.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
       <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
-        <TextLink href={`mailto:${site.email}`} colour="orange">
+        <TextLink href={withBasePath(site.resume)} colour="orange">
+          Résumé
+        </TextLink>
+        <TextLink href={`mailto:${site.email}`} colour="blue">
           Email
         </TextLink>
-        <TextLink href={site.github} colour="blue">
+        <TextLink href={site.github} colour="green">
           GitHub
         </TextLink>
-        <TextLink href={site.linkedin} colour="green">
+        <TextLink href={site.linkedin} colour="pink">
           LinkedIn
-        </TextLink>
-        <TextLink href={withBasePath(site.resume)} colour="pink">
-          Résumé
         </TextLink>
       </p>
     </header>

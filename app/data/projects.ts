@@ -4,6 +4,8 @@ export interface Project {
   /** One or two plain sentences. */
   text: string;
   image?: string;
+  /** "contain" for images with a white background that shouldn't be cropped. */
+  imageFit?: "cover" | "contain";
   /** Omitted when there is nothing public to link to. */
   link?: string;
 }
@@ -17,15 +19,16 @@ export const projects: Project[] = [
     link: "https://github.com/Kanay2005/ray-tracing",
   },
   {
-    title: "Tetris bot",
-    text: "It reads the game screen with OpenCV and decides where each piece goes. It cleared 40 lines in 15 seconds, which put it in the top 3 on the global leaderboard.",
-    image: "/tetrio.webp",
-  },
-  {
     title: "Job ad extractor for SEEK",
     year: "2025",
     text: "An industry project where we compared three ways of pulling numbers out of job ads. My fine-tuned Pythia-160m model cut the error by over 95% compared with the baseline.",
     image: "/nlpProject.webp",
+    imageFit: "contain",
+  },
+  {
+    title: "Tetris bot",
+    text: "It reads the game screen with OpenCV and decides where each piece goes. It cleared 40 lines in 15 seconds, which put it in the top 3 on the global leaderboard.",
+    image: "/tetrio.webp",
   },
   {
     title: "LedgerMind",
@@ -34,11 +37,6 @@ export const projects: Project[] = [
   },
   {
     title: "Calorie tracker",
-    text: "Estimates the calories in what you ate using Gemini. Built in a 48-hour hackathon.",
-  },
-  {
-    title: "This website",
-    text: "A static Next.js site on GitHub Pages.",
-    link: "https://github.com/Kanay2005/portfolio-website",
+    text: "Uses Gemini to estimate the calories in a meal. Built in a 48-hour hackathon.",
   },
 ];

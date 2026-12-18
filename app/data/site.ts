@@ -7,7 +7,7 @@ export const site = {
   /** Paragraphs under the name. Plain text, first person. */
   intro: [
     "I'm in my last year of Advanced Computer Science (Honours) at UNSW, and I work part time as a software engineering intern at ResMed.",
-    "My honours thesis, supervised by Dr. Aditya Joshi, asks whether language models can explain satire rather than just spot it.",
+    "My honours thesis, on whether language models can explain satire rather than just spot it, became a first-author paper at ALTA 2026.",
   ],
   email: "kanayg@icloud.com",
   linkedin: "https://linkedin.com/in/kanay-gupta",

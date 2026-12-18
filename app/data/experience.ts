@@ -15,20 +15,14 @@ export const experience: Experience[] = [
   },
   {
     place: "UNSW",
-    role: "Honours researcher",
-    period: "Feb 2026 to now",
-    text: "My thesis on explaining satire, which became the paper above.",
+    role: "Bachelor of Advanced Computer Science (Honours)",
+    period: "2023 to 2026",
+    text: "WAM 87, Dean's Honours List 2023. My honours thesis, supervised by Dr. Aditya Joshi, became the paper below.",
   },
   {
     place: "Cluey Learning",
     role: "HSC maths tutor",
     period: "Apr 2023 to now",
     text: "I've tutored 15 students from Year 9 to Year 12.",
-  },
-  {
-    place: "UNSW",
-    role: "Bachelor of Advanced Computer Science (Honours)",
-    period: "2023 to 2026",
-    text: "WAM 87, Dean's Honours List 2023.",
   },
 ];

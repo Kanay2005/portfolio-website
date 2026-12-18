@@ -14,7 +14,7 @@ export default function Research() {
           key={paper.title}
           className="overflow-hidden rounded-3xl bg-surface"
         >
-          <div className="bg-white p-4 sm:p-8">
+          <div className="m-3 rounded-2xl bg-white p-4 sm:m-4 sm:p-8">
             <AssetImage
               src={paper.image}
               alt={paper.imageAlt}
@@ -23,12 +23,12 @@ export default function Research() {
               className="mx-auto h-auto w-full max-w-3xl"
             />
           </div>
-          <div className="p-6 sm:p-10">
+          <div className="px-6 pt-4 pb-8 sm:px-10 sm:pb-10">
             <p className="text-sm font-semibold text-muted">
               {paper.venue}
               {paper.note && `, ${paper.note.toLowerCase()}`}
             </p>
-            <h3 className="mt-3 max-w-3xl text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
+            <h3 className="mt-3 max-w-3xl font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
               {paper.title}
             </h3>
             <p className="mt-3 text-muted">
@@ -44,6 +44,7 @@ export default function Research() {
               ))}
             </p>
             <p className="mt-5 max-w-2xl text-lg">{paper.summary}</p>
+            <p className="mt-3 max-w-2xl text-lg">{researchNote}</p>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
               {paper.links.map((link, i) => (
                 <TextLink key={link.label} href={link.href} colour={linkColours[i % linkColours.length]}>
@@ -54,7 +55,6 @@ export default function Research() {
           </div>
         </article>
       ))}
-      <p className="mt-8 max-w-2xl text-lg">{researchNote}</p>
     </Section>
   );
 }
