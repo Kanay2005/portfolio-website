@@ -1,32 +1,23 @@
-import { ArrowUp } from "lucide-react";
-
-import ScrollButton from "./components/scroll-button";
-import Contact from "./components/sections/contact";
-import Education from "./components/sections/education";
+import About from "./components/sections/about";
 import Experience from "./components/sections/experience";
-import Hero from "./components/sections/hero";
 import Projects from "./components/sections/projects";
-import Skills from "./components/sections/skills";
+import Research from "./components/sections/research";
+import Footer from "./components/footer";
+import Sidebar from "./components/sidebar";
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-white">
-      <main>
-        <Hero />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
+    <div className="mx-auto min-h-dvh max-w-6xl px-6 md:px-12 lg:grid lg:grid-cols-[5fr_7fr] lg:gap-16 lg:px-16">
+      <Sidebar />
+      <main id="content" className="pb-16 pt-4 lg:py-24">
+        <div className="space-y-20 lg:space-y-24">
+          <About />
+          <Research />
+          <Experience />
+          <Projects />
+        </div>
+        <Footer />
       </main>
-
-      <ScrollButton
-        targetId="home"
-        aria-label="Scroll to top"
-        className="fixed bottom-6 right-6 p-3 rounded-full bg-indigo-600 text-white shadow-lg hover:bg-indigo-700 hover:shadow-indigo-200 transition-all hover:scale-110"
-      >
-        <ArrowUp className="h-6 w-6" aria-hidden="true" />
-      </ScrollButton>
     </div>
   );
 }

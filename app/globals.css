@@ -1,29 +1,69 @@
 @import "tailwindcss";
 
-@theme {
-  --animate-blob: blob 7s infinite;
+/* Dark mode follows a `.dark` class on <html>, set before paint by the inline
+   script in layout.tsx (system setting first, then the visitor's choice). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  @keyframes blob {
-    0% {
-      transform: translate(0px, 0px) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-    100% {
-      transform: translate(0px, 0px) scale(1);
-    }
-  }
+:root {
+  --bg: #fafaf7;
+  --surface: #f2f1ec;
+  --text: #1b1b18;
+  --muted: #6b6a63;
+  --border: #e4e2da;
+  --accent: #0f766e;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111312;
+  --surface: #1a1d1b;
+  --text: #e8e6e1;
+  --muted: #9a988f;
+  --border: #2a2d2b;
+  --accent: #5ec4b6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  /* Keeps a jumped-to section clear of the fixed navbar. Set here rather than
-     per-section so scroll-margin and scroll-padding don't stack up. */
-  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  animation: page-in 300ms ease-out;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

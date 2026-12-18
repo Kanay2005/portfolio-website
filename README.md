@@ -26,16 +26,16 @@ Then open <http://localhost:3000>.
 
 Page content is data, not markup — everything lives in `app/data/`:
 
-| File            | Contents                                              |
-| --------------- | ----------------------------------------------------- |
-| `site.ts`       | Name, bio, contact links, nav items                    |
-| `projects.ts`   | Project cards                                          |
-| `education.ts`  | Degrees and coursework                                 |
-| `experience.ts` | Roles and achievements                                 |
-| `tech.ts`       | Technology → logo map, and the skills grid order       |
+| File            | Contents                                                  |
+| --------------- | --------------------------------------------------------- |
+| `site.ts`       | Name, pitch, status line, About text, links, nav items    |
+| `research.ts`   | Papers (title, authors, venue, links, figure)             |
+| `experience.ts` | Roles, a short summary and up to three achievements each  |
+| `projects.ts`   | Projects; `featured: true` ones get a row with a picture  |
 
-Project `tags` and the skills list are typed against `tech.ts`, so a name with
-no matching logo fails the build rather than rendering a broken image.
+Colours live as CSS variables in `app/globals.css` (`:root` for light, `.dark`
+for dark) and are exposed to Tailwind as `bg`, `surface`, `text`, `muted`,
+`border` and `accent`.
 
 Adding a project image: drop a WebP into `public/`, sized to about 1200px on its
 long edge — GitHub Pages serves these as-is, with no image optimizer in front.

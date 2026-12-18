@@ -1,86 +1,89 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { projects, type Project } from "@/app/data/projects";
 
-import AnimatedSection from "../animated-section";
 import AssetImage from "../asset-image";
 import Section from "../section";
-import TechTag from "../tech-tag";
+import { TagList } from "../tag";
 
-/** Screenshot, or a title panel when the project has no image to show. */
-function ProjectVisual({ project }: { project: Project }) {
-  if (project.image) {
-    return (
-      <AssetImage
-        src={project.image}
-        alt={`Screenshot from ${project.title}`}
-        fill
-        sizes="(min-width: 768px) 512px, 100vw"
-        className="object-cover"
-      />
-    );
-  }
-
+function ProjectTitle({ project }: { project: Project }) {
+  if (!project.link) return <>{project.title}</>;
   return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 p-8"
+    <a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex items-baseline gap-1 hover:text-accent"
     >
-      <span className="text-center text-2xl font-bold text-white/95">
-        {project.title.split("–")[0].trim()}
-      </span>
-    </div>
+      {project.title}
+      <ArrowUpRight
+        className="h-4 w-4 shrink-0 self-center transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
   );
 }
 
 export default function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const archive = projects.filter((p) => !p.featured);
+
   return (
     <Section id="projects" title="Projects">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 gap-16">
-          {/* No per-index delay: full-width cards scroll into view one at a
-              time, so a stagger would just be lag before each one appears. */}
-          {projects.map((project) => (
-            <AnimatedSection key={project.title}>
-              <article className="bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col md:flex-row">
-                <div className="relative h-64 md:h-auto md:w-1/2">
-                  <ProjectVisual project={project} />
-                </div>
-                <div className="p-8 md:w-1/2 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-2xl font-bold">{project.title}</h3>
-                    {project.subtitle && (
-                      <p className="mt-2 text-sm font-medium text-indigo-600">
-                        {project.subtitle}
-                      </p>
-                    )}
-                    <p className="text-gray-600 mt-3 mb-6">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tags.map((tag) => (
-                        <TechTag key={tag} name={tag} />
-                      ))}
-                    </div>
-                  </div>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
-                    >
-                      View Project
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  )}
-                </div>
-              </article>
-            </AnimatedSection>
-          ))}
-        </div>
-      </div>
+      <ul className="space-y-12">
+        {featured.map((project) => (
+          <li key={project.title} className="grid gap-4 sm:grid-cols-[200px_1fr] sm:gap-6">
+            {project.image && (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border sm:order-none">
+                <AssetImage
+                  src={project.image}
+                  alt={`Screenshot of ${project.title}`}
+                  fill
+                  sizes="(min-width: 640px) 200px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+            <div>
+              <h3 className="font-medium">
+                <ProjectTitle project={project} />
+              </h3>
+              {project.context && (
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                  {project.context}
+                </p>
+              )}
+              <p className="mt-2 text-sm text-muted">{project.description}</p>
+              {project.metric && (
+                <p className="mt-2 text-sm font-semibold">{project.metric}</p>
+              )}
+              <TagList tags={project.tags} label="Built with" />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-16 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        More projects
+      </h3>
+      <ul className="mt-4 divide-y divide-border border-y border-border">
+        {archive.map((project) => (
+          <li
+            key={project.title}
+            className="grid gap-1 py-4 text-sm sm:grid-cols-[3.5rem_10rem_1fr] sm:gap-4"
+          >
+            <span className="font-mono text-xs text-muted sm:pt-0.5">{project.year ?? ""}</span>
+            <span className="font-medium">
+              <ProjectTitle project={project} />
+            </span>
+            <span className="text-muted">
+              {project.description}{" "}
+              <span className="font-mono text-[11px]">· {project.tags.join(", ")}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

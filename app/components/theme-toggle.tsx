@@ -1,0 +1,30 @@
+"use client";
+
+import { Moon, Sun } from "lucide-react";
+
+/**
+ * Both icons are always rendered and CSS shows the right one, so the server
+ * HTML matches whatever theme the inline script picked before hydration.
+ */
+export default function ThemeToggle() {
+  const toggle = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Private mode can block storage; the toggle still works for this visit.
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Switch between light and dark theme"
+      className="rounded-md p-1.5 text-muted transition-colors hover:text-text"
+    >
+      <Sun className="hidden h-5 w-5 dark:block" aria-hidden="true" />
+      <Moon className="h-5 w-5 dark:hidden" aria-hidden="true" />
+    </button>
+  );
+}
