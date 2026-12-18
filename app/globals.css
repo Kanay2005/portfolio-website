@@ -1,29 +1,105 @@
 @import "tailwindcss";
 
-@theme {
-  --animate-blob: blob 7s infinite;
+/* Dark mode follows a `.dark` class on <html>, set before paint by the inline
+   script in layout.tsx (system setting first, then the visitor's choice). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  @keyframes blob {
-    0% {
-      transform: translate(0px, 0px) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-    100% {
-      transform: translate(0px, 0px) scale(1);
-    }
-  }
+:root {
+  --bg: #fbf8f1;
+  --surface: #f3eee3;
+  --text: #1a1814;
+  --muted: #6f6a60;
+  --border: #e5ded0;
+  --accent: #1a1814;
+  --orange: #b3400e;
+  --blue: #1c64d9;
+  --green: #237032;
+  --pink: #c2255c;
+  --figure: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #141311;
+  --surface: #1f1d1a;
+  --text: #f1ede4;
+  --muted: #a39d91;
+  --border: #322f2a;
+  --accent: #f1ede4;
+  --orange: #ff8a4c;
+  --blue: #74a7ff;
+  --green: #69db7c;
+  --pink: #f783ac;
+  --figure: #f4f1ea;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-orange: var(--orange);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-pink: var(--pink);
+  --color-figure: var(--figure);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  /* Keeps a jumped-to section clear of the fixed navbar. Set here rather than
-     per-section so scroll-margin and scroll-padding don't stack up. */
-  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  animation: page-in 300ms ease-out;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The name slides up word by word, each word clipped by its own line box. */
+.rise {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.rise > span {
+  display: inline-block;
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

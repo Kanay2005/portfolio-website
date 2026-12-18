@@ -1,0 +1,40 @@
+import { papers, researchNote } from "@/app/data/research";
+
+import Entry, { EntryTitle } from "../entry";
+import Figure from "../figure";
+import TextLink from "../link";
+import Section from "../section";
+
+export default function Research() {
+  return (
+    <Section id="research" title="Research">
+      <ul className="space-y-10">
+        {papers.map((paper) => (
+          <Entry key={paper.title} meta={paper.venue}>
+            <EntryTitle>{paper.title}</EntryTitle>
+            <p className="text-muted">
+              {paper.authors.map((author, i) => (
+                <span key={author}>
+                  {i > 0 && ", "}
+                  {author === paper.self ? <span className="text-text">{author}</span> : author}
+                </span>
+              ))}
+              {paper.note && `. ${paper.note}.`}
+            </p>
+            <p className="mt-2 max-w-2xl">
+              {paper.summary} {researchNote}
+            </p>
+            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+              {paper.links.map((link) => (
+                <TextLink key={link.label} href={link.href}>
+                  {link.label}
+                </TextLink>
+              ))}
+            </p>
+            <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
+          </Entry>
+        ))}
+      </ul>
+    </Section>
+  );
+}

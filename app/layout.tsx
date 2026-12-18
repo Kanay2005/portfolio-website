@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 
-import Navbar from "./components/navbar";
 import { site } from "./data/site";
 import "./globals.css";
 
@@ -10,12 +9,12 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const title = `${site.name} | Portfolio`;
+const title = `${site.name} | Software Engineer`;
 
 // Absolute on purpose: site.url already includes the GitHub Pages path prefix,
 // so resolving a relative path against metadataBase would repeat it.
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     title,
     description: site.description,
     url: site.url,
-    siteName: title,
+    siteName: site.name,
     images: [{ url: ogImage, width: 640, height: 640, alt: site.name }],
   },
   twitter: {
@@ -42,23 +41,30 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before paint so the page never flashes the wrong theme. A saved choice
+// wins; otherwise follow the system, and fall back to light.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // The theme script changes <html>'s class before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${bricolage.variable} font-sans text-[17px] leading-relaxed antialiased`}
       >
         <a
-          href="#home"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-md focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-white"
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-bg"
         >
           Skip to content
         </a>
-        <Navbar />
         {children}
       </body>
     </html>
