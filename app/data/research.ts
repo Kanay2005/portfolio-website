@@ -1,7 +1,7 @@
 export interface Paper {
   title: string;
   authors: string[];
-  /** Must match an entry in `authors`; rendered in bold. */
+  /** Must match an entry in `authors`; shown in full text colour. */
   self: string;
   venue: string;
   note?: string;
@@ -32,6 +32,6 @@ export const papers: Paper[] = [
   },
 ];
 
-/** Shown inside the paper card, after the summary. */
+/** Shown after the paper summary. */
 export const researchNote =
   "For the paper, we built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.";

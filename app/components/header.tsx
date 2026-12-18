@@ -36,10 +36,10 @@ export default function Header() {
         ))}
       </div>
       <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
-        <TextLink href={withBasePath(site.resume)} colour="orange">
+        <TextLink href={withBasePath(site.resume)} colour="blue">
           Résumé
         </TextLink>
-        <TextLink href={`mailto:${site.email}`} colour="blue">
+        <TextLink href={`mailto:${site.email}`} colour="orange">
           Email
         </TextLink>
         <TextLink href={site.github} colour="green">

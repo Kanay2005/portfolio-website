@@ -15,6 +15,7 @@
   --blue: #1c64d9;
   --green: #237032;
   --pink: #c2255c;
+  --figure: #ffffff;
   color-scheme: light;
 }
 
@@ -29,6 +30,7 @@
   --blue: #74a7ff;
   --green: #69db7c;
   --pink: #f783ac;
+  --figure: #f4f1ea;
   color-scheme: dark;
 }
 
@@ -43,6 +45,7 @@
   --color-blue: var(--blue);
   --color-green: var(--green);
   --color-pink: var(--pink);
+  --color-figure: var(--figure);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
