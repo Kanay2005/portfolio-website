@@ -11,7 +11,7 @@ export const experience: Experience[] = [
     place: "ResMed",
     role: "Software engineering intern",
     period: "May 2026 to now",
-    text: "I work on the platform that ResMed's product and testing teams use to simulate their connected CPAP and ventilator devices. So far I've shipped over 40 changes across the Java API, the Angular portal and a Python MCP server, and helped move the portal and API from ECS onto shared Kubernetes.",
+    text: "I work on the platform that ResMed's product and testing teams use to simulate their connected CPAP and ventilator devices. So far I've shipped over 40 changes across the Java Spring Boot API, the Angular portal and a Python MCP server. I also helped move the portal and API from ECS onto shared Kubernetes, updating the Helm, Terraform and GitHub Actions pipelines.",
   },
   {
     place: "UNSW",
