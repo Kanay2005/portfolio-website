@@ -10,8 +10,11 @@ export default function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} className="mb-6 font-sans text-sm font-medium text-muted">
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-12">
+      <h2
+        id={`${id}-heading`}
+        className="mb-10 text-4xl font-extrabold tracking-tighter sm:text-5xl"
+      >
         {title}
       </h2>
       {children}
