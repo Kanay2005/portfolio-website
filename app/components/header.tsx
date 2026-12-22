@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { site } from "@/app/data/site";
 import { withBasePath } from "@/app/lib/base-path";
 
@@ -16,9 +18,12 @@ export default function Header() {
       <div className="mt-4 flex flex-col-reverse gap-6 sm:flex-row sm:items-end sm:gap-10">
         <h1 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tighter sm:text-8xl">
           {words.map((word, i) => (
-            <span key={word} className="rise block">
-              <span style={{ animationDelay: `${120 + i * 110}ms` }}>{word}</span>
-            </span>
+            <Fragment key={word}>
+              {i > 0 && " "}
+              <span className="rise">
+                <span style={{ animationDelay: `${120 + i * 110}ms` }}>{word}</span>
+              </span>
+            </Fragment>
           ))}
         </h1>
         <AssetImage

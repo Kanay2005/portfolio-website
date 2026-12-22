@@ -100,6 +100,7 @@ body {
 }
 
 /* Tight tracking pushes the last letter past the clip box; give it room. */
+.rise,
 .rise-line {
   padding-inline-end: 0.06em;
   margin-inline-end: -0.06em;

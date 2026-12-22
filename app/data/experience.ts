@@ -22,7 +22,7 @@ export const experience: Experience[] = [
   {
     place: "Cluey Learning",
     role: "HSC maths tutor",
-    period: "Apr 2023 to now",
-    text: "I've tutored 15 students from Year 9 to Year 12.",
+    period: "Apr 2023 to May 2026",
+    text: "I tutored 15 students from Year 9 to Year 12.",
   },
 ];
