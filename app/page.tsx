@@ -10,8 +10,8 @@ export default function Portfolio() {
       <Header />
       <main id="content" className="mt-28 space-y-28 sm:mt-36 sm:space-y-36">
         <Experience />
-        <Research />
         <Projects />
+        <Research />
       </main>
       <Footer />
     </div>
