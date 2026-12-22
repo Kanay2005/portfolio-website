@@ -12,6 +12,7 @@ export default function Figure({
   height,
   fit = "cover",
   effect,
+  wide = false,
 }: {
   src: string;
   alt: string;
@@ -19,10 +20,12 @@ export default function Figure({
   height: number;
   fit?: "cover" | "contain";
   effect?: "render";
+  /** Fill the content column instead of stopping at max-w-xl. */
+  wide?: boolean;
 }) {
   return (
     <div
-      className={`relative mt-5 max-w-xl overflow-hidden rounded-xl border border-border bg-figure dark:brightness-[0.82] ${
+      className={`relative overflow-hidden ${wide ? "" : "max-w-xl"} rounded-xl border border-border bg-figure dark:brightness-[0.82] ${
         effect === "render" ? "render-in" : ""
       }`}
     >

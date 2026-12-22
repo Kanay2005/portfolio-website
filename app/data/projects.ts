@@ -10,6 +10,10 @@ export interface Project {
   imageEffect?: "render";
   /** Omitted when there is nothing public to link to. */
   link?: string;
+  /** Featured projects get a large image; the rest are short rows. */
+  featured?: boolean;
+  /** The part of `text` to show in bold, usually the headline result. */
+  highlight?: string;
 }
 
 export const projects: Project[] = [
@@ -20,6 +24,8 @@ export const projects: Project[] = [
     image: "/raytracing.webp",
     imageEffect: "render",
     link: "https://github.com/Kanay2005/ray-tracing",
+    featured: true,
+    highlight: "about 7 times faster on 16 cores",
   },
   {
     title: "Job ad extractor for SEEK",
@@ -27,6 +33,8 @@ export const projects: Project[] = [
     text: "An industry project where we compared three ways of pulling numbers out of job ads. My fine-tuned Pythia-160m model cut the error by over 95% compared with the baseline.",
     image: "/nlpProject.webp",
     imageFit: "contain",
+    featured: true,
+    highlight: "cut the error by over 95%",
   },
   {
     title: "Tetris bot",

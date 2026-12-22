@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 import { papers } from "@/app/data/research";
 
 import Entry, { EntryTitle } from "../entry";
@@ -23,31 +21,26 @@ export default function Research() {
               ))}
               {paper.note && `. ${paper.note}.`}
             </p>
-            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+            <div className="mt-5 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
+              <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
+              <ol className="space-y-4">
+                {paper.story.map((line, i) => (
+                  <li key={line} className="reveal flex gap-3">
+                    <span className="font-display text-sm font-bold text-orange tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className={i === 0 ? "font-semibold" : ""}>{line}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
               {paper.links.map((link) => (
                 <TextLink key={link.label} href={link.href}>
                   {link.label}
                 </TextLink>
               ))}
             </p>
-            {/* The figure stays pinned while the three lines of the story take
-                turns beneath it. Without support it reads as a plain list. */}
-            <div className="story">
-              <div className="story-pin">
-                <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
-                <ol className="story-lines mt-6 max-w-xl space-y-4 font-display text-lg leading-snug font-semibold tracking-tight sm:text-xl">
-                  {paper.story.map((line, i) => (
-                    <li
-                      key={line}
-                      className="story-line"
-                      style={{ "--i": i, "--n": paper.story.length } as CSSProperties}
-                    >
-                      {line}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
           </Entry>
         ))}
       </ul>

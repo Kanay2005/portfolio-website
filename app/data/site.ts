@@ -6,8 +6,14 @@ export const site = {
     "Software engineering intern at ResMed and Honours Computer Science student at UNSW, researching how language models explain satire.",
   /** Paragraphs under the name. Plain text, first person. */
   intro: [
-    "I'm in my last year of Advanced Computer Science (Honours) at UNSW, and I work part time as a software engineering intern at ResMed.",
+    "I work at ResMed as a software engineering intern, and I'm finishing Advanced Computer Science (Honours) at UNSW.",
     "My honours thesis, on whether language models can explain satire rather than just spot it, became a first-author paper at ALTA 2026.",
+  ],
+  /** Short facts under the intro, each a big value and a small label. */
+  facts: [
+    { value: "40+", label: "changes shipped at ResMed" },
+    { value: "ALTA 2026", label: "first-author paper" },
+    { value: "WAM 87", label: "Dean's Honours List 2023" },
   ],
   email: "kanayg@icloud.com",
   linkedin: "https://linkedin.com/in/kanay-gupta",

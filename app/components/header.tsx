@@ -40,6 +40,14 @@ export default function Header() {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
+      <ul className="mt-10 grid max-w-3xl gap-6 border-y border-border py-6 sm:grid-cols-3 sm:gap-8">
+        {site.facts.map((fact, i) => (
+          <li key={fact.value} className="fact-in" style={{ animationDelay: `${450 + i * 120}ms` }}>
+            <p className="font-display text-3xl font-extrabold tracking-tight">{fact.value}</p>
+            <p className="mt-1 text-sm text-muted">{fact.label}</p>
+          </li>
+        ))}
+      </ul>
       <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
         <TextLink href={withBasePath(site.resume)} colour="blue">
           Résumé

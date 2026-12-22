@@ -5,7 +5,7 @@ export interface Paper {
   self: string;
   venue: string;
   note?: string;
-  /** Read one at a time while the figure stays pinned beside them. */
+  /** Three short lines shown beside the figure, the result first. */
   story: string[];
   image: string;
   imageAlt: string;
