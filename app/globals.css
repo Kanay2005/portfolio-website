@@ -78,7 +78,9 @@ body {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
+  /* Room for descenders under the tight line height. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.14em;
 }
 
 .rise > span {
@@ -88,7 +90,7 @@ body {
 
 @keyframes rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(130%);
   }
   to {
     transform: translateY(0);
@@ -114,7 +116,7 @@ body {
   pointer-events: none;
   opacity: 0;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncG type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncB type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Scroll-driven motion. Only where the browser supports it and the visitor
@@ -128,18 +130,18 @@ body {
     }
 
     .scroll-rise .rise-word {
-      animation: rise linear both;
+      animation: rise cubic-bezier(0.2, 0.7, 0.2, 1) both;
       animation-duration: 1ms;
       animation-timeline: --heading;
-      animation-range: entry calc(var(--i) * 40px) entry calc(160px + var(--i) * 40px);
+      animation-range: entry calc(var(--i) * 6vh) entry calc(20vh + var(--i) * 6vh);
     }
 
     /* Rows fade up as they come into view. */
     .reveal {
-      animation: reveal linear both;
+      animation: reveal cubic-bezier(0.2, 0.7, 0.2, 1) both;
       animation-duration: 1ms;
       animation-timeline: view();
-      animation-range: entry 0px entry 25vh;
+      animation-range: entry 0px entry min(25vh, 160px);
     }
 
     /* Never leave a focused row half faded. */
@@ -152,7 +154,7 @@ body {
       /* Research: the figure stays pinned while the story lines take turns. */
       .story {
         view-timeline-name: --story;
-        height: 230vh;
+        height: 185vh;
         margin-top: 1.5rem;
       }
 
@@ -192,14 +194,14 @@ body {
       animation: render-sharpen linear both;
       animation-duration: 1ms;
       animation-timeline: --render;
-      animation-range: entry 20% cover 45%;
+      animation-range: entry 0% entry 100%;
     }
 
     .render-in .render-noise {
       animation: render-grain linear both;
       animation-duration: 1ms;
       animation-timeline: --render;
-      animation-range: entry 20% cover 45%;
+      animation-range: entry 0% entry 100%;
     }
   }
 }
@@ -218,37 +220,37 @@ body {
 @keyframes story-line {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
-  15%,
-  85% {
+  22%,
+  78% {
     opacity: 1;
     transform: none;
   }
   100% {
     opacity: 0;
-    transform: translateY(-16px);
+    transform: translateY(-12px);
   }
 }
 
 @keyframes story-line-first {
   0%,
-  85% {
+  78% {
     opacity: 1;
     transform: none;
   }
   100% {
     opacity: 0;
-    transform: translateY(-16px);
+    transform: translateY(-12px);
   }
 }
 
 @keyframes story-line-last {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
-  15%,
+  22%,
   100% {
     opacity: 1;
     transform: none;
@@ -258,19 +260,19 @@ body {
 /* Stepped rather than smooth, so it reads as render passes. */
 @keyframes render-sharpen {
   0% {
-    filter: blur(8px) saturate(0.5);
+    filter: blur(6px) saturate(0.5);
     animation-timing-function: step-end;
   }
   25% {
-    filter: blur(4px) saturate(0.7);
+    filter: blur(3px) saturate(0.7);
     animation-timing-function: step-end;
   }
   50% {
-    filter: blur(2px) saturate(0.85);
+    filter: blur(1.5px) saturate(0.85);
     animation-timing-function: step-end;
   }
   75% {
-    filter: blur(0.6px) saturate(0.95);
+    filter: blur(0.5px) saturate(0.95);
     animation-timing-function: step-end;
   }
   100% {
@@ -280,19 +282,19 @@ body {
 
 @keyframes render-grain {
   0% {
-    opacity: 0.9;
+    opacity: 0.7;
     animation-timing-function: step-end;
   }
   25% {
-    opacity: 0.6;
+    opacity: 0.45;
     animation-timing-function: step-end;
   }
   50% {
-    opacity: 0.35;
+    opacity: 0.25;
     animation-timing-function: step-end;
   }
   75% {
-    opacity: 0.15;
+    opacity: 0.1;
     animation-timing-function: step-end;
   }
   100% {

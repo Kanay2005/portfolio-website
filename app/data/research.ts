@@ -21,9 +21,9 @@ export const papers: Paper[] = [
     venue: "ALTA 2026",
     note: "First author",
     story: [
-      "We built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.",
-      "Then we asked models to read each article as if an unreliable narrator wrote it.",
-      "Their explanations got better in 16 of 17 comparisons, enough for small open models of 7 to 8 billion parameters to stand in for much larger ones.",
+      "Asking models to read a satirical article as if an unreliable narrator wrote it made their explanations better in 16 of 17 comparisons.",
+      "That was enough for small open models of 7 to 8 billion parameters to stand in for much larger ones.",
+      "For the paper, we built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.",
     ],
     image: "/paper-narrator-framing.webp",
     imageAlt:

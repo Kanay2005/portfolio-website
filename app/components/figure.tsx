@@ -22,7 +22,7 @@ export default function Figure({
 }) {
   return (
     <div
-      className={`group relative mt-5 max-w-xl overflow-hidden rounded-xl border border-border bg-figure transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 dark:brightness-90 ${
+      className={`relative mt-5 max-w-xl overflow-hidden rounded-xl border border-border bg-figure dark:brightness-[0.82] ${
         effect === "render" ? "render-in" : ""
       }`}
     >
@@ -31,7 +31,7 @@ export default function Figure({
         alt={alt}
         width={width}
         height={height}
-        className={`aspect-[16/10] w-full transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
+        className={`aspect-[16/10] w-full ${
           fit === "contain" ? "object-contain p-3" : "object-cover"
         }`}
       />

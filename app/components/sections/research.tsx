@@ -35,7 +35,7 @@ export default function Research() {
             <div className="story">
               <div className="story-pin">
                 <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
-                <ol className="story-lines mt-6 max-w-xl space-y-4 font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl">
+                <ol className="story-lines mt-6 max-w-xl space-y-4 font-display text-lg leading-snug font-semibold tracking-tight sm:text-xl">
                   {paper.story.map((line, i) => (
                     <li
                       key={line}

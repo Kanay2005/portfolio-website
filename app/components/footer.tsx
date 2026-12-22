@@ -1,4 +1,5 @@
 import { site } from "@/app/data/site";
+import { withBasePath } from "@/app/lib/base-path";
 
 import CopyEmail from "./copy-email";
 import TextLink from "./link";
@@ -26,6 +27,20 @@ export default function Footer() {
             <CopyEmail email={site.email} />
           </p>
         </div>
+      </div>
+      <div className="reveal mt-8 grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-8">
+        <p className="pt-1 text-sm font-semibold text-muted">Elsewhere</p>
+        <p className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          <TextLink href={withBasePath(site.resume)} colour="blue">
+            Résumé
+          </TextLink>
+          <TextLink href={site.github} colour="green">
+            GitHub
+          </TextLink>
+          <TextLink href={site.linkedin} colour="pink">
+            LinkedIn
+          </TextLink>
+        </p>
       </div>
       <p className="mt-20 text-sm text-muted">
         {site.name}, {new Date().getFullYear()}

@@ -18,7 +18,7 @@ export default function Projects() {
             {project.image && (
               <Figure
                 src={project.image}
-                alt={`Screenshot of ${project.title}`}
+                alt={`Image from ${project.title}`}
                 width={1200}
                 height={675}
                 fit={project.imageFit}
