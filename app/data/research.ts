@@ -5,7 +5,8 @@ export interface Paper {
   self: string;
   venue: string;
   note?: string;
-  summary: string;
+  /** Read one at a time while the figure stays pinned beside them. */
+  story: string[];
   image: string;
   imageAlt: string;
   links: { label: string; href: string }[];
@@ -19,8 +20,11 @@ export const papers: Paper[] = [
     self: "Kanay Gupta",
     venue: "ALTA 2026",
     note: "First author",
-    summary:
-      "We asked models to read a satirical article as if an unreliable narrator wrote it. Their explanations got better in 16 of 17 comparisons, enough for small open models of 7 to 8 billion parameters to stand in for much larger ones.",
+    story: [
+      "We built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.",
+      "Then we asked models to read each article as if an unreliable narrator wrote it.",
+      "Their explanations got better in 16 of 17 comparisons, enough for small open models of 7 to 8 billion parameters to stand in for much larger ones.",
+    ],
     image: "/paper-narrator-framing.webp",
     imageAlt:
       "Figure from the paper: a Betoota Advocate article mapped to its satire target, unreliable narrator and implied author",
@@ -31,7 +35,3 @@ export const papers: Paper[] = [
     ],
   },
 ];
-
-/** Shown after the paper summary. */
-export const researchNote =
-  "For the paper, we built a benchmark of 1,000 articles from The Betoota Advocate and The Onion.";

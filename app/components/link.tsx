@@ -26,7 +26,7 @@ export default function TextLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`underline decoration-2 underline-offset-4 transition-colors ${colours[colour]} ${className}`}
+      className={`underline decoration-2 underline-offset-4 transition-all duration-200 hover:decoration-3 focus-visible:decoration-3 ${colours[colour]} ${className}`}
     >
       {children}
     </a>

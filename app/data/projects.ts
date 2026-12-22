@@ -6,6 +6,8 @@ export interface Project {
   image?: string;
   /** "contain" for images with a white background that shouldn't be cropped. */
   imageFit?: "cover" | "contain";
+  /** "render" makes the image sharpen in steps as it scrolls into view. */
+  imageEffect?: "render";
   /** Omitted when there is nothing public to link to. */
   link?: string;
 }
@@ -16,6 +18,7 @@ export const projects: Project[] = [
     year: "2025",
     text: "A multithreaded path tracer written from scratch. It renders metal, glass and textures, and runs about 7 times faster on 16 cores than on one.",
     image: "/raytracing.webp",
+    imageEffect: "render",
     link: "https://github.com/Kanay2005/ray-tracing",
   },
   {

@@ -71,8 +71,10 @@ body {
   border-radius: 2px;
 }
 
-/* The name slides up word by word, each word clipped by its own line box. */
-.rise {
+/* The name slides up word by word, each word clipped by its own line box.
+   Section headings use the same clipping, but rise as they scroll in. */
+.rise,
+.rise-line {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
@@ -90,6 +92,210 @@ body {
   }
   to {
     transform: translateY(0);
+  }
+}
+
+.rise-word {
+  display: inline-block;
+}
+
+/* Tight tracking pushes the last letter past the clip box; give it room. */
+.rise-line {
+  padding-inline-end: 0.06em;
+  margin-inline-end: -0.06em;
+}
+
+/* Grain that sits over the ray tracer render until it "converges". Hidden
+   unless the scroll animation below runs. */
+.render-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll-driven motion. Only where the browser supports it and the visitor
+   hasn't asked for reduced motion; everywhere else the page is simply still,
+   with everything visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Section headings: each word rises a little after the one before. */
+    .scroll-rise {
+      view-timeline-name: --heading;
+    }
+
+    .scroll-rise .rise-word {
+      animation: rise linear both;
+      animation-duration: 1ms;
+      animation-timeline: --heading;
+      animation-range: entry calc(var(--i) * 40px) entry calc(160px + var(--i) * 40px);
+    }
+
+    /* Rows fade up as they come into view. */
+    .reveal {
+      animation: reveal linear both;
+      animation-duration: 1ms;
+      animation-timeline: view();
+      animation-range: entry 0px entry 25vh;
+    }
+
+    /* Never leave a focused row half faded. */
+    .reveal:focus-within {
+      animation: none;
+    }
+
+    /* Only on screens tall enough to hold the pinned figure. */
+    @media (min-height: 40rem) {
+      /* Research: the figure stays pinned while the story lines take turns. */
+      .story {
+        view-timeline-name: --story;
+        height: 230vh;
+        margin-top: 1.5rem;
+      }
+
+      .story-pin {
+        position: sticky;
+        top: 12vh;
+      }
+
+      .story-lines {
+        display: grid;
+      }
+
+      .story-lines > .story-line {
+        grid-area: 1 / 1;
+        margin: 0;
+        animation: story-line linear both;
+        animation-duration: 1ms;
+        animation-timeline: --story;
+        animation-range: contain calc(var(--i) / var(--n) * 100%) contain calc((var(--i) + 1) / var(--n) * 100%);
+      }
+
+      .story-lines > .story-line:first-child {
+        animation-name: story-line-first;
+      }
+
+      .story-lines > .story-line:last-child {
+        animation-name: story-line-last;
+      }
+    }
+
+    /* Ray tracer: blur and grain drop away in four passes as it scrolls in. */
+    .render-in {
+      view-timeline-name: --render;
+    }
+
+    .render-in img {
+      animation: render-sharpen linear both;
+      animation-duration: 1ms;
+      animation-timeline: --render;
+      animation-range: entry 20% cover 45%;
+    }
+
+    .render-in .render-noise {
+      animation: render-grain linear both;
+      animation-duration: 1ms;
+      animation-timeline: --render;
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes story-line {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes story-line-first {
+  0%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes story-line-last {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  15%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Stepped rather than smooth, so it reads as render passes. */
+@keyframes render-sharpen {
+  0% {
+    filter: blur(8px) saturate(0.5);
+    animation-timing-function: step-end;
+  }
+  25% {
+    filter: blur(4px) saturate(0.7);
+    animation-timing-function: step-end;
+  }
+  50% {
+    filter: blur(2px) saturate(0.85);
+    animation-timing-function: step-end;
+  }
+  75% {
+    filter: blur(0.6px) saturate(0.95);
+    animation-timing-function: step-end;
+  }
+  100% {
+    filter: none;
+  }
+}
+
+@keyframes render-grain {
+  0% {
+    opacity: 0.9;
+    animation-timing-function: step-end;
+  }
+  25% {
+    opacity: 0.6;
+    animation-timing-function: step-end;
+  }
+  50% {
+    opacity: 0.35;
+    animation-timing-function: step-end;
+  }
+  75% {
+    opacity: 0.15;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 0;
   }
 }
 

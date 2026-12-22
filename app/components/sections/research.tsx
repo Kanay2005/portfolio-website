@@ -1,4 +1,6 @@
-import { papers, researchNote } from "@/app/data/research";
+import type { CSSProperties } from "react";
+
+import { papers } from "@/app/data/research";
 
 import Entry, { EntryTitle } from "../entry";
 import Figure from "../figure";
@@ -21,9 +23,6 @@ export default function Research() {
               ))}
               {paper.note && `. ${paper.note}.`}
             </p>
-            <p className="mt-2 max-w-2xl">
-              {paper.summary} {researchNote}
-            </p>
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
               {paper.links.map((link) => (
                 <TextLink key={link.label} href={link.href}>
@@ -31,7 +30,24 @@ export default function Research() {
                 </TextLink>
               ))}
             </p>
-            <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
+            {/* The figure stays pinned while the three lines of the story take
+                turns beneath it. Without support it reads as a plain list. */}
+            <div className="story">
+              <div className="story-pin">
+                <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
+                <ol className="story-lines mt-6 max-w-xl space-y-4 font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl">
+                  {paper.story.map((line, i) => (
+                    <li
+                      key={line}
+                      className="story-line"
+                      style={{ "--i": i, "--n": paper.story.length } as CSSProperties}
+                    >
+                      {line}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
           </Entry>
         ))}
       </ul>

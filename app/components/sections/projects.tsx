@@ -22,6 +22,7 @@ export default function Projects() {
                 width={1200}
                 height={675}
                 fit={project.imageFit}
+                effect={project.imageEffect}
               />
             )}
           </Entry>
