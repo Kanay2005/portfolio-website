@@ -21,6 +21,11 @@ function Text({ project }: { project: Project }) {
   );
 }
 
+function Stack({ project }: { project: Project }) {
+  if (!project.stack?.length) return null;
+  return <p className="mt-1 text-sm text-muted">{project.stack.join(" · ")}</p>;
+}
+
 function Title({
   project,
   children,
@@ -47,6 +52,7 @@ export default function Projects() {
             <h3 className="text-2xl font-semibold tracking-tight">
               <Title project={project} />
             </h3>
+            <Stack project={project} />
             <p className="mt-2 max-w-2xl text-lg">
               <Text project={project} />
             </p>
@@ -76,6 +82,7 @@ export default function Projects() {
             <EntryTitle as="h4">
               <Title project={project} />
             </EntryTitle>
+            <Stack project={project} />
             <p className="mt-1 max-w-2xl">
               <Text project={project} />
             </p>

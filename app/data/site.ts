@@ -6,7 +6,7 @@ export const site = {
     "Software engineering intern at ResMed and Honours Computer Science student at UNSW, researching how language models explain satire.",
   /** Paragraphs under the name. Plain text, first person. */
   intro: [
-    "I work at ResMed as a software engineering intern, and I'm finishing Advanced Computer Science (Honours) at UNSW.",
+    "I work at ResMed in Sydney as a software engineering intern, and I'm finishing Advanced Computer Science (Honours) at UNSW.",
   ],
   /** Short facts under the intro, each a big value and a small label. */
   facts: [

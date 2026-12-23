@@ -17,7 +17,7 @@ export const experience: Experience[] = [
     place: "UNSW",
     role: "Bachelor of Advanced Computer Science (Honours)",
     period: "2023 to 2026",
-    text: "WAM 87, Dean's Honours List 2023. My honours thesis, supervised by Dr. Aditya Joshi, became the paper below.",
+    text: "My honours thesis, supervised by Dr. Aditya Joshi, became the paper below.",
   },
   {
     place: "Cluey Learning",

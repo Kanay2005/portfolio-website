@@ -16,11 +16,14 @@ export interface Project {
   featured?: boolean;
   /** The part of `text` to show in bold, usually the headline result. */
   highlight?: string;
+  /** Main tools used, shown in small type under the title. */
+  stack?: string[];
 }
 
 export const projects: Project[] = [
   {
     title: "Ray tracer in Rust",
+    stack: ["Rust", "Multithreading"],
     year: "2025",
     text: "A multithreaded path tracer written from scratch. It renders metal, glass and textures, and runs about 7 times faster on 16 cores than on one.",
     image: "/raytracing.webp",
@@ -33,6 +36,7 @@ export const projects: Project[] = [
   },
   {
     title: "Job ad extractor for SEEK",
+    stack: ["Python", "PyTorch", "Hugging Face", "scikit-learn", "Gemini API"],
     year: "2025",
     text: "An industry project where we compared three ways of pulling numbers out of job ads. My fine-tuned Pythia-160m model cut the error by over 95% compared with the baseline.",
     featured: true,
@@ -40,15 +44,18 @@ export const projects: Project[] = [
   },
   {
     title: "Tetris bot",
+    stack: ["OpenCV"],
     text: "It reads the game screen with OpenCV and decides where each piece goes. It cleared 40 lines in 15 seconds, which put it in the top 3 on the global leaderboard.",
   },
   {
     title: "LedgerMind",
+    stack: ["Python", "React Native", "PostgreSQL", "Docker", "OpenAI API", "RAG"],
     year: "2025",
     text: "A tax deduction app that reads receipts and checks claims against ATO guidance. I led the six-person team for our capstone.",
   },
   {
     title: "Calorie tracker",
+    stack: ["Gemini API"],
     text: "Uses Gemini to estimate the calories in a meal. Built in a 48-hour hackathon.",
   },
 ];

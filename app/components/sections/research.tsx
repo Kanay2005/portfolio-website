@@ -33,21 +33,13 @@ export default function Research() {
                 height={590}
                 fit="contain"
               />
-              <ol className="space-y-4">
+              <ul className="space-y-4">
                 {paper.story.map((line, i) => (
-                  <li key={line} className="flex gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="pt-0.5 text-sm font-semibold text-accent tabular-nums"
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className={i === 0 ? "font-semibold" : ""}>
-                      {line}
-                    </span>
+                  <li key={line} className={i === 0 ? "font-semibold" : ""}>
+                    {line}
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
             <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
               {paper.links.map((link) => (
