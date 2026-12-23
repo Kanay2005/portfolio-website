@@ -41,7 +41,6 @@ export const projects: Project[] = [
   {
     title: "Tetris bot",
     text: "It reads the game screen with OpenCV and decides where each piece goes. It cleared 40 lines in 15 seconds, which put it in the top 3 on the global leaderboard.",
-    image: "/tetrio.webp",
   },
   {
     title: "LedgerMind",
