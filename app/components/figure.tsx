@@ -34,7 +34,7 @@ export default function Figure({
         alt={alt}
         width={width}
         height={height}
-        className={`aspect-[16/10] w-full ${
+        className={`${effect === "render" ? "aspect-video" : "aspect-[16/10]"} w-full ${
           fit === "contain" ? "object-contain p-3" : "object-cover"
         }`}
       />

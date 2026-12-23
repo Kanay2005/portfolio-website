@@ -31,10 +31,10 @@ Page content is data, not markup — everything lives in `app/data/`:
 | `site.ts`       | Name, intro paragraphs and links                          |
 | `research.ts`   | Papers (title, authors, venue, links, figure)             |
 | `experience.ts` | Work and study, a sentence or two each                    |
-| `projects.ts`   | Projects; ones with an `image` show a picture beside them |
+| `projects.ts`   | Projects; `featured` ones show large, with an `image` below |
 
 Colours live as CSS variables in `app/globals.css` (`:root` for light, `.dark`
-for dark) and are exposed to Tailwind as `bg`, `surface`, `text`, `muted`,
+for dark) and are exposed to Tailwind as `bg`, `text`, `muted`,
 `border` and `accent`.
 
 Adding a project image: drop a WebP into `public/`, sized to about 1200px on its

@@ -56,7 +56,7 @@ export default function Header() {
       <ul className="mt-10 grid max-w-3xl grid-cols-3 gap-3 border-y border-border py-5 sm:gap-8 sm:py-6">
         {site.facts.map((fact) => (
           <li key={fact.value}>
-            <p className="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-3xl">
+            <p className="text-lg font-semibold tracking-tight min-[400px]:text-xl sm:text-3xl">
               {fact.value}
             </p>
             <p className="mt-1 text-xs text-muted sm:text-sm">{fact.label}</p>

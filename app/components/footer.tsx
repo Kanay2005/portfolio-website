@@ -7,7 +7,7 @@ import TextLink from "./link";
 export default function Footer() {
   return (
     <footer className="mt-28 sm:mt-36">
-      <h2 className="mb-8 text-2xl font-semibold tracking-tight">
+      <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">
         Get in touch
       </h2>
       <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-8">

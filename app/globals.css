@@ -7,7 +7,6 @@
 :root {
   /* Cool greys taken from the ray tracer render, with one blue accent. */
   --bg: #f1f4f8;
-  --surface: #e5e9f0;
   --text: #161b26;
   --muted: #5a6375;
   --border: #d3d9e3;
@@ -18,7 +17,6 @@
 
 .dark {
   --bg: #10141c;
-  --surface: #1a202b;
   --text: #e8ecf3;
   --muted: #9aa3b5;
   --border: #283040;
@@ -29,7 +27,6 @@
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-border: var(--border);
