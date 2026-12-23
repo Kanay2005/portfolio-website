@@ -1,86 +1,94 @@
-import { ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { projects, type Project } from "@/app/data/projects";
 
-import AnimatedSection from "../animated-section";
-import AssetImage from "../asset-image";
+import Entry, { EntryTitle } from "../entry";
+import Figure from "../figure";
+import TextLink from "../link";
 import Section from "../section";
-import TechTag from "../tech-tag";
 
-/** Screenshot, or a title panel when the project has no image to show. */
-function ProjectVisual({ project }: { project: Project }) {
-  if (project.image) {
-    return (
-      <AssetImage
-        src={project.image}
-        alt={`Screenshot from ${project.title}`}
-        fill
-        sizes="(min-width: 768px) 512px, 100vw"
-        className="object-cover"
-      />
-    );
-  }
-
+/** The project text with its headline result in bold. */
+function Text({ project }: { project: Project }) {
+  const { text, highlight } = project;
+  const at = highlight ? text.indexOf(highlight) : -1;
+  if (!highlight || at < 0) return <>{text}</>;
   return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 p-8"
-    >
-      <span className="text-center text-2xl font-bold text-white/95">
-        {project.title.split("–")[0].trim()}
-      </span>
-    </div>
+    <>
+      {text.slice(0, at)}
+      <strong className="font-semibold text-text">{highlight}</strong>
+      {text.slice(at + highlight.length)}
+    </>
+  );
+}
+
+function Stack({ project }: { project: Project }) {
+  if (!project.stack?.length) return null;
+  return <p className="mt-1 text-sm text-muted">{project.stack.join(" · ")}</p>;
+}
+
+function Title({
+  project,
+  children,
+}: {
+  project: Project;
+  children?: ReactNode;
+}) {
+  return project.link ? (
+    <TextLink href={project.link}>{children ?? project.title}</TextLink>
+  ) : (
+    <>{children ?? project.title}</>
   );
 }
 
 export default function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
   return (
     <Section id="projects" title="Projects">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 gap-16">
-          {/* No per-index delay: full-width cards scroll into view one at a
-              time, so a stagger would just be lag before each one appears. */}
-          {projects.map((project) => (
-            <AnimatedSection key={project.title}>
-              <article className="bg-white rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col md:flex-row">
-                <div className="relative h-64 md:h-auto md:w-1/2">
-                  <ProjectVisual project={project} />
-                </div>
-                <div className="p-8 md:w-1/2 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-2xl font-bold">{project.title}</h3>
-                    {project.subtitle && (
-                      <p className="mt-2 text-sm font-medium text-indigo-600">
-                        {project.subtitle}
-                      </p>
-                    )}
-                    <p className="text-gray-600 mt-3 mb-6">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tags.map((tag) => (
-                        <TechTag key={tag} name={tag} />
-                      ))}
-                    </div>
-                  </div>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
-                    >
-                      View Project
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  )}
-                </div>
-              </article>
-            </AnimatedSection>
-          ))}
-        </div>
-      </div>
+      <ul className="space-y-16">
+        {featured.map((project) => (
+          <Entry key={project.title} meta={project.year}>
+            <h3 className="text-2xl font-semibold tracking-tight">
+              <Title project={project} />
+            </h3>
+            <Stack project={project} />
+            <p className="mt-2 max-w-2xl text-lg">
+              <Text project={project} />
+            </p>
+            {project.image && (
+              <div className="mt-6">
+                <Figure
+                  src={project.image}
+                  alt={project.imageAlt ?? ""}
+                  width={1200}
+                  height={675}
+                  fit={project.imageFit}
+                  effect={project.imageEffect}
+                  wide
+                />
+              </div>
+            )}
+          </Entry>
+        ))}
+      </ul>
+
+      <h3 className="mt-20 mb-6 text-lg font-semibold text-muted sm:ml-[10rem]">
+        More projects
+      </h3>
+      <ul className="space-y-8">
+        {rest.map((project) => (
+          <Entry key={project.title} meta={project.year}>
+            <EntryTitle as="h4">
+              <Title project={project} />
+            </EntryTitle>
+            <Stack project={project} />
+            <p className="mt-1 max-w-2xl">
+              <Text project={project} />
+            </p>
+          </Entry>
+        ))}
+      </ul>
     </Section>
   );
 }

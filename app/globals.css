@@ -1,29 +1,172 @@
 @import "tailwindcss";
 
-@theme {
-  --animate-blob: blob 7s infinite;
+/* Dark mode follows a `.dark` class on <html>, set before paint by the inline
+   script in layout.tsx (system setting first, then the visitor's choice). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  @keyframes blob {
-    0% {
-      transform: translate(0px, 0px) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-    100% {
-      transform: translate(0px, 0px) scale(1);
-    }
-  }
+:root {
+  /* Cool greys taken from the ray tracer render, with one blue accent. */
+  --bg: #f1f4f8;
+  --text: #161b26;
+  --muted: #5a6375;
+  --border: #d3d9e3;
+  --accent: #2a4fd6;
+  --figure: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #10141c;
+  --text: #e8ecf3;
+  --muted: #9aa3b5;
+  --border: #283040;
+  --accent: #8ea8ff;
+  --figure: #eef1f6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-figure: var(--figure);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  /* Keeps a jumped-to section clear of the fixed navbar. Set here rather than
-     per-section so scroll-margin and scroll-padding don't stack up. */
-  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The name slides up word by word, each word clipped by its own line box. */
+.rise {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Room for descenders under the tight line height. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.14em;
+}
+
+.rise > span {
+  display: inline-block;
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Tight tracking pushes the last letter past the clip box; give it room. */
+.rise {
+  padding-inline-end: 0.06em;
+  margin-inline-end: -0.06em;
+}
+
+/* Grain that sits over the ray tracer render until it "converges". Hidden
+   unless the scroll animation below runs. */
+.render-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncG type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncB type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The one scroll effect: the ray tracer render sharpens as it comes into
+   view. Only where the browser supports it and the visitor hasn't asked for
+   reduced motion; everywhere else the image is simply sharp. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Ray tracer: blur and grain drop away in four passes as it scrolls in. */
+    .render-in {
+      view-timeline-name: --render;
+    }
+
+    .render-in img {
+      animation: render-sharpen linear both;
+      animation-duration: 1ms;
+      animation-timeline: --render;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .render-in .render-noise {
+      animation: render-grain linear both;
+      animation-duration: 1ms;
+      animation-timeline: --render;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Stepped rather than smooth, so it reads as render passes. */
+@keyframes render-sharpen {
+  0% {
+    filter: blur(6px) saturate(0.5);
+    animation-timing-function: step-end;
+  }
+  25% {
+    filter: blur(3px) saturate(0.7);
+    animation-timing-function: step-end;
+  }
+  50% {
+    filter: blur(1.5px) saturate(0.85);
+    animation-timing-function: step-end;
+  }
+  75% {
+    filter: blur(0.5px) saturate(0.95);
+    animation-timing-function: step-end;
+  }
+  100% {
+    filter: none;
+  }
+}
+
+@keyframes render-grain {
+  0% {
+    opacity: 0.7;
+    animation-timing-function: step-end;
+  }
+  25% {
+    opacity: 0.45;
+    animation-timing-function: step-end;
+  }
+  50% {
+    opacity: 0.25;
+    animation-timing-function: step-end;
+  }
+  75% {
+    opacity: 0.1;
+    animation-timing-function: step-end;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,6 +178,7 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
