@@ -7,7 +7,6 @@ export const site = {
   /** Paragraphs under the name. Plain text, first person. */
   intro: [
     "I work at ResMed as a software engineering intern, and I'm finishing Advanced Computer Science (Honours) at UNSW.",
-    "My honours thesis, on whether language models can explain satire rather than just spot it, became a first-author paper at ALTA 2026.",
   ],
   /** Short facts under the intro, each a big value and a small label. */
   facts: [

@@ -4,6 +4,8 @@ export interface Project {
   /** One or two plain sentences. */
   text: string;
   image?: string;
+  /** What the image shows, for screen readers. */
+  imageAlt?: string;
   /** "contain" for images with a white background that shouldn't be cropped. */
   imageFit?: "cover" | "contain";
   /** "render" makes the image sharpen in steps as it scrolls into view. */
@@ -22,6 +24,8 @@ export const projects: Project[] = [
     year: "2025",
     text: "A multithreaded path tracer written from scratch. It renders metal, glass and textures, and runs about 7 times faster on 16 cores than on one.",
     image: "/raytracing.webp",
+    imageAlt:
+      "Path-traced render of dozens of coloured matte, metal and glass spheres on a grey floor, with a large glass sphere in front",
     imageEffect: "render",
     link: "https://github.com/Kanay2005/ray-tracing",
     featured: true,
@@ -31,8 +35,6 @@ export const projects: Project[] = [
     title: "Job ad extractor for SEEK",
     year: "2025",
     text: "An industry project where we compared three ways of pulling numbers out of job ads. My fine-tuned Pythia-160m model cut the error by over 95% compared with the baseline.",
-    image: "/nlpProject.webp",
-    imageFit: "contain",
     featured: true,
     highlight: "cut the error by over 95%",
   },

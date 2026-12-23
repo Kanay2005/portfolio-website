@@ -12,6 +12,7 @@ const geistSans = Geist({
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const title = `${site.name} | Software Engineer`;

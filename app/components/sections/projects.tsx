@@ -44,7 +44,7 @@ export default function Projects() {
       <ul className="space-y-16">
         {featured.map((project) => (
           <Entry key={project.title} meta={project.year}>
-            <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            <h3 className="text-2xl font-semibold tracking-tight">
               <Title project={project} />
             </h3>
             <p className="mt-2 max-w-2xl text-lg">
@@ -54,7 +54,7 @@ export default function Projects() {
               <div className="mt-6">
                 <Figure
                   src={project.image}
-                  alt={`Image from ${project.title}`}
+                  alt={project.imageAlt ?? ""}
                   width={1200}
                   height={675}
                   fit={project.imageFit}
@@ -67,13 +67,13 @@ export default function Projects() {
         ))}
       </ul>
 
-      <h3 className="mt-20 mb-8 text-sm font-semibold tracking-wide text-muted uppercase sm:ml-[10rem]">
+      <h3 className="mt-20 mb-6 text-lg font-semibold text-muted sm:ml-[10rem]">
         More projects
       </h3>
       <ul className="space-y-8">
         {rest.map((project) => (
           <Entry key={project.title} meta={project.year}>
-            <EntryTitle>
+            <EntryTitle as="h4">
               <Title project={project} />
             </EntryTitle>
             <p className="mt-1 max-w-2xl">

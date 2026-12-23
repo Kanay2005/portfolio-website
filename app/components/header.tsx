@@ -16,12 +16,14 @@ export default function Header() {
         <ThemeToggle />
       </div>
       <div className="mt-4 flex flex-col-reverse gap-6 sm:flex-row sm:items-end sm:gap-10">
-        <h1 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tighter sm:text-8xl">
+        <h1 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tighter [font-variation-settings:'wdth'_75] sm:text-8xl">
           {words.map((word, i) => (
             <Fragment key={word}>
               {i > 0 && " "}
               <span className="rise">
-                <span style={{ animationDelay: `${120 + i * 110}ms` }}>{word}</span>
+                <span style={{ animationDelay: `${120 + i * 110}ms` }}>
+                  {word}
+                </span>
               </span>
             </Fragment>
           ))}
@@ -40,28 +42,27 @@ export default function Header() {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <ul className="mt-10 grid max-w-3xl gap-6 border-y border-border py-6 sm:grid-cols-3 sm:gap-8">
-        {site.facts.map((fact, i) => (
-          <li key={fact.value} className="fact-in" style={{ animationDelay: `${450 + i * 120}ms` }}>
-            <p className="font-display text-3xl font-extrabold tracking-tight">{fact.value}</p>
-            <p className="mt-1 text-sm text-muted">{fact.label}</p>
+      <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg font-semibold">
+        <a
+          href={withBasePath(site.resume)}
+          className="rounded-full bg-text px-5 py-2.5 text-base text-bg transition hover:bg-accent"
+        >
+          Résumé (PDF)
+        </a>
+        <TextLink href={`mailto:${site.email}`}>Email</TextLink>
+        <TextLink href={site.github}>GitHub</TextLink>
+        <TextLink href={site.linkedin}>LinkedIn</TextLink>
+      </p>
+      <ul className="mt-10 grid max-w-3xl grid-cols-3 gap-3 border-y border-border py-5 sm:gap-8 sm:py-6">
+        {site.facts.map((fact) => (
+          <li key={fact.value}>
+            <p className="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-3xl">
+              {fact.value}
+            </p>
+            <p className="mt-1 text-xs text-muted sm:text-sm">{fact.label}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
-        <TextLink href={withBasePath(site.resume)} colour="blue">
-          Résumé
-        </TextLink>
-        <TextLink href={`mailto:${site.email}`} colour="orange">
-          Email
-        </TextLink>
-        <TextLink href={site.github} colour="green">
-          GitHub
-        </TextLink>
-        <TextLink href={site.linkedin} colour="pink">
-          LinkedIn
-        </TextLink>
-      </p>
     </header>
   );
 }

@@ -5,7 +5,11 @@ import { useEffect, useRef, useState } from "react";
 
 type State = "idle" | "copied" | "failed";
 
-const labels: Record<State, string> = { idle: "Copy", copied: "Copied", failed: "Couldn't copy" };
+const labels: Record<State, string> = {
+  idle: "Copy",
+  copied: "Copied",
+  failed: "Couldn't copy",
+};
 const announcements: Record<State, string> = {
   idle: "",
   copied: "Email address copied",
@@ -36,8 +40,12 @@ export default function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        aria-label={state === "failed" ? "Couldn't copy email address" : "Copy email address"}
-        className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm font-semibold text-muted transition hover:border-text hover:text-text active:scale-95"
+        aria-label={
+          state === "failed"
+            ? "Couldn't copy email address"
+            : "Copy email address"
+        }
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold text-muted transition hover:border-text hover:text-text active:scale-95"
       >
         {state === "copied" ? (
           <Check className="h-4 w-4" aria-hidden="true" />

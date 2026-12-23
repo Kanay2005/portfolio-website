@@ -38,7 +38,9 @@ export default function Figure({
           fit === "contain" ? "object-contain p-3" : "object-cover"
         }`}
       />
-      {effect === "render" && <div className="render-noise" aria-hidden="true" />}
+      {effect === "render" && (
+        <div className="render-noise" aria-hidden="true" />
+      )}
     </div>
   );
 }
