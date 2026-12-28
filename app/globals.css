@@ -546,18 +546,7 @@ body {
     transform-origin: 50px 50px;
   }
 
-  /* The render starts over from noise, in passes. */
   @media (hover: hover) {
-    :is(.folder, .plays):hover .rerender img {
-      animation: render-sharpen 1.1s linear both;
-      animation-timeline: auto;
-    }
-
-    :is(.folder, .plays):hover .rerender .render-noise {
-      animation: render-grain 1.1s linear both;
-      animation-timeline: auto;
-    }
-
     .swings {
       transform-origin: 85% 0;
     }
@@ -743,22 +732,6 @@ body {
     .folder:hover .peel,
     .peel:hover {
       --c: 1.75rem;
-    }
-
-    /* A camera flash. */
-    .folder:hover .flash img {
-      animation: flash 420ms steps(4);
-    }
-
-    /* Progress along the top of the render while it redraws. */
-    :is(.folder, .plays):hover .rerender::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 4px;
-      background: var(--marigold);
-      transform-origin: 0 0;
-      animation: progress 1.1s steps(16) both;
     }
   }
 
@@ -1090,18 +1063,6 @@ body {
 @keyframes hand-draw {
   from {
     stroke-dashoffset: 1;
-  }
-}
-
-@keyframes progress {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes flash {
-  from {
-    filter: brightness(3);
   }
 }
 
