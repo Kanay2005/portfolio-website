@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Bright card-stock folders on a pale desk, off-white paper inside. */
+/* Soft card-stock folders on a pale desk, off-white paper inside. */
 :root {
   --desk: #eeeeeb;
   --sheet: #fdfdfa;
@@ -9,10 +9,10 @@
   --rule: #cfd0cc;
   --red: #a8321c;
   --blue: #2546b8;
-  --green: #7fdcaa;
-  --marigold: #ffd95c;
-  --lilac: #b8c6ff;
-  --coral: #ff9a86;
+  --green: #a3d1b6;
+  --marigold: #efd98f;
+  --lilac: #c3cced;
+  --coral: #efb0a2;
   --tape: rgb(222 220 208 / 0.88);
   /* How long page entrances wait for the loader. */
   --load: 700ms;
