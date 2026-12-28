@@ -4,6 +4,8 @@ export interface Experience {
   period: string;
   /** A sentence or two, written as prose rather than bullet points. */
   text: string;
+  /** Main tools, shown as small tags. */
+  stack?: string[];
 }
 
 export const experience: Experience[] = [
@@ -11,6 +13,7 @@ export const experience: Experience[] = [
     place: "ResMed",
     role: "Software engineering intern",
     period: "May 2026 to now",
+    stack: ["Java", "Spring Boot", "Angular", "Python", "Kubernetes", "Helm", "Terraform", "GitHub Actions"],
     text: "I work on the platform that ResMed's product and testing teams use to simulate their connected CPAP and ventilator devices. So far I've shipped over 40 changes across the Java Spring Boot API, the Angular portal and a Python MCP server. I also helped move the portal and API from ECS onto shared Kubernetes, updating the Helm, Terraform and GitHub Actions pipelines.",
   },
   {

@@ -42,21 +42,13 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs before paint so the page never flashes the wrong theme. A saved choice
-// wins; otherwise follow the system, and fall back to light.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    // The theme script changes <html>'s class before React hydrates.
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${bricolage.variable} font-sans text-[17px] leading-relaxed antialiased`}
       >

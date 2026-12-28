@@ -4,9 +4,11 @@ export const site = {
   url: "https://kanay2005.github.io/portfolio-website",
   description:
     "Software engineering intern at ResMed and Honours Computer Science student at UNSW, researching how language models explain satire.",
+  /** The short line beside the photo, above the name. */
+  tagline: "Software engineer · Sydney",
   /** Paragraphs under the name. Plain text, first person. */
   intro: [
-    "I work at ResMed in Sydney as a software engineering intern, and I'm finishing Advanced Computer Science (Honours) at UNSW.",
+    "I work at ResMed as a software engineering intern, and I'm finishing Advanced Computer Science (Honours) at UNSW.",
   ],
   /** Short facts under the intro, each a big value and a small label. */
   facts: [

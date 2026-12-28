@@ -12,12 +12,14 @@ export interface Project {
   imageEffect?: "render";
   /** Omitted when there is nothing public to link to. */
   link?: string;
-  /** Featured projects get a large image; the rest are short rows. */
+  /** Featured projects get a large card; the rest are smaller cards. */
   featured?: boolean;
   /** The part of `text` to show in bold, usually the headline result. */
   highlight?: string;
-  /** Main tools used, shown in small type under the title. */
+  /** Main tools used, shown as small tags. */
   stack?: string[];
+  /** A headline number for featured cards without an image. */
+  stat?: { value: string; label: string };
 }
 
 export const projects: Project[] = [
@@ -41,6 +43,7 @@ export const projects: Project[] = [
     text: "An industry project where we compared three ways of pulling numbers out of job ads. My fine-tuned Pythia-160m model cut the error by over 95% compared with the baseline.",
     featured: true,
     highlight: "cut the error by over 95%",
+    stat: { value: "95%+", label: "less error than the baseline" },
   },
   {
     title: "Tetris bot",
