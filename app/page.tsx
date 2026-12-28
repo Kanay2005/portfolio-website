@@ -19,7 +19,7 @@ export default function Home() {
   // What pokes out of each folder, in the order of data/folders.ts.
   const items = [
     <span key="photo" className="print-card peel flash taped w-28 md:w-[clamp(8rem,15vw,13rem)]">
-      <AssetImage src={site.profileImage} alt="" width={320} height={320} priority className="aspect-square w-full object-cover grayscale" />
+      <AssetImage src={site.profileImage} alt="" width={320} height={320} priority className="aspect-square w-full object-cover" />
     </span>,
     render && (
       <span key="render" className="print-card peel w-24 md:w-[clamp(8rem,14vw,12rem)]">

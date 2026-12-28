@@ -674,9 +674,8 @@ body {
       --c: 1.75rem;
     }
 
-    /* A camera flash, then the photo in colour. */
+    /* A camera flash. */
     .folder:hover .flash img {
-      filter: none;
       animation: flash 420ms steps(4);
     }
 
@@ -690,6 +689,82 @@ body {
       transform-origin: 0 0;
       animation: progress 1.1s steps(16) both;
     }
+  }
+
+  /* The bigger view of a figure (zoom.tsx). */
+  .zoom-button {
+    position: absolute;
+    inset: 0;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--sheet);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.75rem;
+    line-height: 1;
+    transition:
+      color 150ms,
+      background-color 150ms;
+  }
+
+  .zoom-button .zoom-hint {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+
+  :is(.zoom-button:hover .zoom-hint, .zoom-close:hover) {
+    color: var(--sheet);
+    background: var(--ink);
+  }
+
+  .zoom {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0.75rem;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+  }
+
+  .zoom[open] {
+    animation: zoom-in 220ms steps(5);
+  }
+
+  .zoom::backdrop {
+    background: rgb(23 24 26 / 0.6);
+  }
+
+  .zoom-scroll {
+    max-width: calc(100vw - 3rem);
+    max-height: calc(100dvh - 3rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* As big as the window allows, but never so small that its text can't be
+     read: on a phone it scrolls instead. */
+  .zoom-image {
+    width: max(44rem, min(72rem, 100vw - 3rem, (100dvh - 3rem) * 800 / 590));
+    max-width: none;
+    height: auto;
+  }
+
+  .zoom-close {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+  }
+
+  :root:has(.zoom[open]) {
+    overflow: hidden;
   }
 
   /* The labels that flick past on a full load. */
@@ -956,6 +1031,13 @@ body {
 @keyframes flash {
   from {
     filter: brightness(3);
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
   }
 }
 

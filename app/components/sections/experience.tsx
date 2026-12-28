@@ -33,7 +33,11 @@ export default function Experience() {
               <p className="mt-1">{item.role}</p>
               <p className="mt-1 font-mono text-sm text-muted">{item.period}</p>
             </div>
-            <p className="max-w-xl">{item.text}</p>
+            <div className="max-w-xl space-y-3">
+              {item.text.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             {stickers[item.place] && (
               <Sticker tilt={[2, -2, 3][i % 3]} className="top-7 right-0 w-16 sm:w-20 lg:w-24">
                 {stickers[item.place]}
