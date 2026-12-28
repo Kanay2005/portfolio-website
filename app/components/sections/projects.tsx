@@ -1,12 +1,9 @@
-import type { CSSProperties } from "react";
-
-import { projects, type Project } from "@/app/data/projects";
+import { type Project, projects } from "@/app/data/projects";
 
 import Figure from "../figure";
 import TextLink from "../link";
-import Section from "../section";
 
-/** The project text with its headline result underlined in red pen. */
+/** The project text with its headline result in bold. */
 function Text({ project }: { project: Project }) {
   const { text, highlight } = project;
   const at = highlight ? text.indexOf(highlight) : -1;
@@ -14,120 +11,65 @@ function Text({ project }: { project: Project }) {
   return (
     <>
       {text.slice(0, at)}
-      <strong className="font-semibold underline decoration-red decoration-wavy decoration-2 underline-offset-4">
-        {highlight}
-      </strong>
+      <strong className="font-semibold">{highlight}</strong>
       {text.slice(at + highlight.length)}
     </>
   );
 }
 
-function Title({ project }: { project: Project }) {
-  return project.link ? <TextLink href={project.link}>{project.title}</TextLink> : <>{project.title}</>;
-}
-
-function Stamps({ project }: { project: Project }) {
-  if (!project.stack?.length) return null;
+/** Title, year if there is one, description and tools. */
+function Details({ project, large }: { project: Project; large?: boolean }) {
   return (
-    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools">
-      {project.stack.map((tool, i) => (
-        <li key={tool} className="stamp" style={{ "--stamp-r": `${[-2, 1.5, -1, 2, -1.5][i % 5]}deg` } as CSSProperties}>
-          {tool}
-        </li>
-      ))}
-    </ul>
+    <>
+      <h2 className={`font-semibold tracking-tight ${large ? "text-2xl sm:text-3xl" : "text-xl"}`}>
+        {project.link ? <TextLink href={project.link}>{project.title}</TextLink> : project.title}
+      </h2>
+      <p className="mt-3">
+        <Text project={project} />
+      </p>
+      <p className="mt-3 text-sm text-muted">{[project.year, ...(project.stack ?? [])].filter(Boolean).join(", ")}</p>
+    </>
   );
 }
 
 export default function Projects() {
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
-  const [main, ...others] = featured;
 
   return (
-    <Section id="projects" number="02" title="Projects">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-        {main && (
-          <article
-            className="drop sheet taped print p-4 pb-6 lg:col-span-7"
-            style={{ "--r": "-1.2deg", "--tape-x": "18%", "--tape-r": "-8deg" } as CSSProperties}
-          >
-            {main.image && (
+    <>
+      <ul className="space-y-14 sm:space-y-20">
+        {featured.map((project) => (
+          <li key={project.title} className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center">
+            {project.image && (
               <Figure
-                src={main.image}
-                alt={main.imageAlt ?? ""}
+                src={project.image}
+                alt={project.imageAlt ?? ""}
                 width={1200}
                 height={675}
-                fit={main.imageFit}
-                effect={main.imageEffect}
+                fit={project.imageFit}
+                effect={project.imageEffect}
               />
             )}
-            <div className="px-2 pt-5">
-              <p className="font-mono text-xs text-muted">{["Fig. 1", main.year].filter(Boolean).join(" · ")}</p>
-              <h3 className="mt-1 text-2xl font-semibold tracking-tight">
-                <Title project={main} />
-              </h3>
-              <p className="mt-2">
-                <Text project={main} />
+            {!project.image && project.stat && (
+              <p className="flex flex-col justify-center bg-(--folder) px-6 py-10 sm:px-10 sm:py-14">
+                <span className="display text-8xl sm:text-[10rem]">{project.stat.value}</span>
+                <span className="mt-3 text-lg">{project.stat.label}</span>
               </p>
-              <Stamps project={main} />
-            </div>
-          </article>
-        )}
-
-        {others.map((project) => (
-          <article
-            key={project.title}
-            className="drop sheet index-card print py-[1.85rem] pr-6 pl-14 lg:col-span-5 lg:mt-16"
-            style={{ "--r": "1.4deg" } as CSSProperties}
-          >
-            {project.year && <p className="font-mono text-xs leading-[1.85rem] text-muted">{project.year}</p>}
-            <h3 className="text-2xl leading-[1.85rem] font-semibold tracking-tight">
-              <Title project={project} />
-            </h3>
-            {project.stat && (
-              <>
-                {/* Four ruled lines tall, so the text below stays on the rules. */}
-                <p className="flex h-[7.4rem] items-center">
-                  <span className="-rotate-3 border-[3px] border-red px-4 py-1 font-display text-6xl leading-none font-extrabold tracking-tight text-red opacity-90 [font-variation-settings:'wdth'_75]">
-                    {project.stat.value}
-                  </span>
-                </p>
-                <p className="font-mono text-sm leading-[1.85rem] text-red">{project.stat.label}</p>
-              </>
             )}
-            <p className="leading-[1.85rem]">
-              <Text project={project} />
-            </p>
-            <Stamps project={project} />
-          </article>
-        ))}
-      </div>
-
-      <h3 className="mt-16 mb-6 font-mono text-sm tracking-widest text-muted uppercase">Also on file</h3>
-      <ul className="grid gap-6 md:grid-cols-3">
-        {rest.map((project, i) => (
-          <li
-            key={project.title}
-            className="drop sheet print flex flex-col p-6"
-            style={{ "--r": `${[0.8, -1, 0.6][i % 3]}deg` } as CSSProperties}
-          >
-            {/* Always present, so titles line up when a project has no year. */}
-            <p className="mb-1 font-mono text-xs text-muted">
-              {[`File ${i + 1}`, project.year].filter(Boolean).join(" · ")}
-            </p>
-            <h4 className="text-lg font-semibold tracking-tight">
-              <Title project={project} />
-            </h4>
-            <p className="mt-2 text-[0.95rem]">
-              <Text project={project} />
-            </p>
-            <div className="mt-auto">
-              <Stamps project={project} />
+            <div>
+              <Details project={project} large />
             </div>
           </li>
         ))}
       </ul>
-    </Section>
+      <ul className="mt-14 grid gap-x-10 gap-y-10 border-t-2 border-ink pt-8 sm:mt-20 md:grid-cols-3">
+        {rest.map((project) => (
+          <li key={project.title}>
+            <Details project={project} />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

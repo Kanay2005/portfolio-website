@@ -1,32 +1,29 @@
-import type { CSSProperties } from "react";
-
 import { experience } from "@/app/data/experience";
-
-import Section from "../section";
-
-const tilt = [-0.6, 0.5, -0.4];
+import { site } from "@/app/data/site";
 
 export default function Experience() {
   return (
-    <Section id="experience" number="01" title="Work and study">
-      <ul className="space-y-6">
-        {experience.map((item, i) => (
-          <li
-            key={`${item.place}-${item.role}`}
-            className="drop sheet index-card print py-[1.85rem] pr-6 pl-14 sm:pr-10 sm:pl-16"
-            style={{ "--r": `${tilt[i % tilt.length]}deg` } as CSSProperties}
-          >
-            <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-x-6">
-              <h3 className="font-display text-2xl leading-[1.85rem] font-bold tracking-tight [font-variation-settings:'wdth'_80] sm:text-3xl sm:leading-[1.85rem]">
-                {item.place}
-              </h3>
-              <p className="font-mono text-sm leading-[1.85rem] text-muted sm:leading-none">{item.period}</p>
-            </div>
-            <p className="font-mono text-sm leading-[1.85rem] text-blue">{item.role}</p>
-            <p className="max-w-3xl leading-[1.85rem]">{item.text}</p>
+    <>
+      <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+        {site.facts.map((fact) => (
+          <li key={fact.value}>
+            <p className="display text-5xl whitespace-nowrap sm:text-4xl md:text-5xl lg:text-6xl">{fact.value}</p>
+            <p className="mt-2 text-muted">{fact.label}</p>
           </li>
         ))}
       </ul>
-    </Section>
+      <ul className="mt-12 sm:mt-20">
+        {experience.map((item) => (
+          <li key={`${item.place}-${item.role}`} className="grid gap-x-10 gap-y-3 border-t-2 border-ink py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:py-9">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight">{item.place}</h2>
+              <p className="mt-1">{item.role}</p>
+              <p className="text-muted">{item.period}</p>
+            </div>
+            <p className="max-w-2xl">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

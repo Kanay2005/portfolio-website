@@ -1,6 +1,6 @@
 # Portfolio Website
 
-Personal portfolio for Kanay Gupta — a single-page Next.js site deployed as a
+Personal portfolio for Kanay Gupta — a small Next.js site deployed as a
 static export to GitHub Pages at
 [kanay2005.github.io/portfolio-website](https://kanay2005.github.io/portfolio-website).
 
@@ -28,15 +28,15 @@ Page content is data, not markup — everything lives in `app/data/`:
 
 | File            | Contents                                                  |
 | --------------- | --------------------------------------------------------- |
+| `folders.ts`    | The folders: tab label, page title, colour and summary     |
 | `site.ts`       | Name, intro paragraphs and links                          |
 | `research.ts`   | Papers (title, authors, venue, links, figure)             |
 | `experience.ts` | Work and study, a sentence or two each                    |
 | `projects.ts`   | Projects; `featured` ones show large, with an `image` below |
 
-Colours live as CSS variables in `app/globals.css` (`:root`) and are
-exposed to Tailwind as `paper`, `sheet`, `ink`, `muted`, `rule`, `red` and
-`blue`. The paper pieces (`.sheet`, `.index-card`, `.ticket`, `.postage`,
-`.stamp`) are in the same file, in the `components` layer.
+The home page is a stack of folders, listed in `folders.ts`; each opens its own
+page under `app/(folders)/`. Colours live as CSS variables in `app/globals.css`
+(`:root`), next to the folder and tab shapes.
 
 Adding a project image: drop a WebP into `public/`, sized to about 1200px on its
 long edge — GitHub Pages serves these as-is, with no image optimizer in front.

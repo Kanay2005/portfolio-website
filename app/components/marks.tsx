@@ -1,13 +1,4 @@
-/** Small printed details drawn for this site: registration marks, a paperclip and a round stamp. */
-
-export function RegMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={`h-5 w-5 text-ink/40 ${className}`} aria-hidden="true">
-      <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" strokeWidth="1" />
-      <path d="M12 0v24M0 12h24" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
-}
+/** Small printed details drawn for this site: a paperclip and a postage stamp. */
 
 export function Paperclip({ className = "" }: { className?: string }) {
   return (
@@ -15,7 +6,7 @@ export function Paperclip({ className = "" }: { className?: string }) {
       <path
         d="M20 22 V62 a8 8 0 0 1 -16 0 V14 a6 6 0 0 1 12 0 V58 a3 3 0 0 1 -6 0 V24"
         fill="none"
-        stroke="#7d8591"
+        stroke="#6b7280"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
@@ -23,19 +14,13 @@ export function Paperclip({ className = "" }: { className?: string }) {
   );
 }
 
-/** A round rubber stamp with its text running around the edge. */
-export function RoundStamp({ text, className = "" }: { text: string; className?: string }) {
+/** Postage stamp with a tiny sphere on it, after the ray tracer. */
+export function Postage({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 120" className={`h-28 w-28 text-red ${className}`} aria-hidden="true">
-      <defs>
-        <path id="stamp-ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
-      </defs>
-      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <text fill="currentColor" fontSize="10.5" letterSpacing="1.4" className="font-mono">
-        <textPath href="#stamp-ring">{text}</textPath>
-      </text>
-      <path d="M48 60 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <span aria-hidden="true" className={`block drop-shadow-[0_1px_2px_rgb(0_0_0/0.35)] ${className}`}>
+      <span className="postage grid h-24 w-20 place-items-center sm:h-32 sm:w-24">
+        <span className="h-11 w-11 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,var(--marigold)_35%,var(--red)_75%,#5a1d12)] sm:h-14 sm:w-14" />
+      </span>
+    </span>
   );
 }
