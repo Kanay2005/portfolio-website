@@ -1,7 +1,7 @@
 import AssetImage from "./asset-image";
 
 /**
- * One frame for every image on the page. With `effect="render"` the image
+ * An image printed on a sheet with a white border. With `effect="render"` it
  * starts grainy and blurred and sharpens in four steps as it scrolls into
  * view, like a path tracer adding samples.
  */
@@ -12,7 +12,6 @@ export default function Figure({
   height,
   fit = "cover",
   effect,
-  wide = false,
 }: {
   src: string;
   alt: string;
@@ -20,15 +19,9 @@ export default function Figure({
   height: number;
   fit?: "cover" | "contain";
   effect?: "render";
-  /** Fill the content column instead of stopping at max-w-xl. */
-  wide?: boolean;
 }) {
   return (
-    <div
-      className={`relative overflow-hidden ${wide ? "" : "max-w-xl"} rounded-xl border border-border bg-figure dark:brightness-[0.82] ${
-        effect === "render" ? "render-in" : ""
-      }`}
-    >
+    <div className={`relative overflow-hidden bg-white ${effect === "render" ? "render-in" : ""}`}>
       <AssetImage
         src={src}
         alt={alt}
@@ -38,9 +31,7 @@ export default function Figure({
           fit === "contain" ? "object-contain p-3" : "object-cover"
         }`}
       />
-      {effect === "render" && (
-        <div className="render-noise" aria-hidden="true" />
-      )}
+      {effect === "render" && <div className="render-noise" aria-hidden="true" />}
     </div>
   );
 }

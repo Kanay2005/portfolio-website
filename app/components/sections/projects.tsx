@@ -1,13 +1,12 @@
-import type { ReactNode } from "react";
+import type { CSSProperties } from "react";
 
 import { projects, type Project } from "@/app/data/projects";
 
-import Entry, { EntryTitle } from "../entry";
 import Figure from "../figure";
 import TextLink from "../link";
 import Section from "../section";
 
-/** The project text with its headline result in bold. */
+/** The project text with its headline result underlined in red pen. */
 function Text({ project }: { project: Project }) {
   const { text, highlight } = project;
   const at = highlight ? text.indexOf(highlight) : -1;
@@ -15,78 +14,109 @@ function Text({ project }: { project: Project }) {
   return (
     <>
       {text.slice(0, at)}
-      <strong className="font-semibold text-text">{highlight}</strong>
+      <strong className="font-semibold underline decoration-red decoration-wavy decoration-2 underline-offset-4">
+        {highlight}
+      </strong>
       {text.slice(at + highlight.length)}
     </>
   );
 }
 
-function Stack({ project }: { project: Project }) {
-  if (!project.stack?.length) return null;
-  return <p className="mt-1 text-sm text-muted">{project.stack.join(" · ")}</p>;
+function Title({ project }: { project: Project }) {
+  return project.link ? <TextLink href={project.link}>{project.title}</TextLink> : <>{project.title}</>;
 }
 
-function Title({
-  project,
-  children,
-}: {
-  project: Project;
-  children?: ReactNode;
-}) {
-  return project.link ? (
-    <TextLink href={project.link}>{children ?? project.title}</TextLink>
-  ) : (
-    <>{children ?? project.title}</>
+function Stamps({ project }: { project: Project }) {
+  if (!project.stack?.length) return null;
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools">
+      {project.stack.map((tool, i) => (
+        <li key={tool} className="stamp" style={{ "--stamp-r": `${[-2, 1.5, -1, 2, -1.5][i % 5]}deg` } as CSSProperties}>
+          {tool}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export default function Projects() {
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
+  const [main, ...others] = featured;
 
   return (
-    <Section id="projects" title="Projects">
-      <ul className="space-y-16">
-        {featured.map((project) => (
-          <Entry key={project.title} meta={project.year}>
-            <h3 className="text-2xl font-semibold tracking-tight">
+    <Section id="projects" number="02" title="Projects">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        {main && (
+          <article
+            className="drop sheet taped print p-4 pb-6 lg:col-span-7"
+            style={{ "--r": "-1.2deg", "--tape-x": "18%", "--tape-r": "-8deg" } as CSSProperties}
+          >
+            {main.image && (
+              <Figure
+                src={main.image}
+                alt={main.imageAlt ?? ""}
+                width={1200}
+                height={675}
+                fit={main.imageFit}
+                effect={main.imageEffect}
+              />
+            )}
+            <div className="px-2 pt-5">
+              <p className="font-mono text-xs text-muted">Fig. 1 · {main.year}</p>
+              <h3 className="mt-1 text-2xl font-semibold tracking-tight">
+                <Title project={main} />
+              </h3>
+              <p className="mt-2">
+                <Text project={main} />
+              </p>
+              <Stamps project={main} />
+            </div>
+          </article>
+        )}
+
+        {others.map((project) => (
+          <article
+            key={project.title}
+            className="drop sheet index-card print py-6 pr-6 pl-14 lg:col-span-5 lg:mt-16"
+            style={{ "--r": "1.4deg" } as CSSProperties}
+          >
+            <p className="font-mono text-xs text-muted">{project.year}</p>
+            <h3 className="mt-1 text-2xl font-semibold tracking-tight">
               <Title project={project} />
             </h3>
-            <Stack project={project} />
-            <p className="mt-2 max-w-2xl text-lg">
-              <Text project={project} />
-            </p>
-            {project.image && (
-              <div className="mt-6">
-                <Figure
-                  src={project.image}
-                  alt={project.imageAlt ?? ""}
-                  width={1200}
-                  height={675}
-                  fit={project.imageFit}
-                  effect={project.imageEffect}
-                  wide
-                />
-              </div>
+            {project.stat && (
+              <p className="my-4 inline-block -rotate-3 border-[3px] border-red px-4 py-1 font-display text-6xl font-extrabold tracking-tight text-red opacity-90 [font-variation-settings:'wdth'_75]">
+                {project.stat.value}
+              </p>
             )}
-          </Entry>
-        ))}
-      </ul>
-
-      <h3 className="mt-20 mb-6 text-lg font-semibold text-muted sm:ml-[10rem]">
-        More projects
-      </h3>
-      <ul className="space-y-8">
-        {rest.map((project) => (
-          <Entry key={project.title} meta={project.year}>
-            <EntryTitle as="h4">
-              <Title project={project} />
-            </EntryTitle>
-            <Stack project={project} />
-            <p className="mt-1 max-w-2xl">
+            <p className="leading-[1.85rem]">
               <Text project={project} />
             </p>
-          </Entry>
+            <Stamps project={project} />
+          </article>
+        ))}
+      </div>
+
+      <h3 className="mt-16 mb-6 font-mono text-sm tracking-widest text-muted uppercase">Also on file</h3>
+      <ul className="grid gap-6 md:grid-cols-3">
+        {rest.map((project, i) => (
+          <li
+            key={project.title}
+            className="drop sheet print flex flex-col p-6"
+            style={{ "--r": `${[0.8, -1, 0.6][i % 3]}deg` } as CSSProperties}
+          >
+            {project.year && <p className="font-mono text-xs text-muted">{project.year}</p>}
+            <h4 className="text-lg font-semibold tracking-tight">
+              <Title project={project} />
+            </h4>
+            <p className="mt-2 text-[0.95rem]">
+              <Text project={project} />
+            </p>
+            <div className="mt-auto">
+              <Stamps project={project} />
+            </div>
+          </li>
         ))}
       </ul>
     </Section>

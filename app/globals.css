@@ -1,39 +1,30 @@
 @import "tailwindcss";
 
-/* Dark mode follows a `.dark` class on <html>, set before paint by the inline
-   script in layout.tsx (system setting first, then the visitor's choice). */
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  /* Cool greys taken from the ray tracer render, with one blue accent. */
-  --bg: #f1f4f8;
-  --text: #161b26;
-  --muted: #5a6375;
-  --border: #d3d9e3;
-  --accent: #2a4fd6;
-  --figure: #ffffff;
+  /* Printed matter: warm paper, near-black ink, a rubber-stamp red and a
+     ballpoint blue. */
+  --paper: #ede6d6;
+  --sheet: #f8f4ea;
+  --ink: #1c1a17;
+  --muted: #625b4f;
+  --rule: #cfc5b0;
+  --red: #c23a22;
+  --blue: #2546b8;
+  --tape: rgb(236 222 170 / 0.78);
   color-scheme: light;
 }
 
-.dark {
-  --bg: #10141c;
-  --text: #e8ecf3;
-  --muted: #9aa3b5;
-  --border: #283040;
-  --accent: #8ea8ff;
-  --figure: #eef1f6;
-  color-scheme: dark;
-}
-
 @theme inline {
-  --color-bg: var(--bg);
-  --color-text: var(--text);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-figure: var(--figure);
+  --color-rule: var(--rule);
+  --color-red: var(--red);
+  --color-blue: var(--blue);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display:
     var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
 }
@@ -42,19 +33,93 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Paper grain over a warm desk colour. */
 body {
-  background-color: var(--bg);
-  color: var(--text);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.09'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--text) 15%, transparent);
+  background-color: color-mix(in srgb, var(--red) 25%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--blue);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* A sheet of paper: slightly lighter than the desk, with a soft shadow. */
+.sheet {
+  position: relative;
+  background: var(--sheet);
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 10px 30px -12px rgb(60 45 20 / 0.28);
+}
+
+/* A strip of masking tape across the top edge. Turn it with --tape-r and
+   move it with --tape-x. */
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: var(--tape-x, 50%);
+  width: 104px;
+  height: 28px;
+  translate: -50% 0;
+  rotate: var(--tape-r, -3deg);
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  /* Torn ends */
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 85%, 96% 100%, 4% 96%, 0 70%, 4% 45%, 0 15%);
+  z-index: 2;
+}
+
+/* A lined index card with a red margin rule. */
+.index-card {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(90deg, transparent 2.4rem, rgb(194 58 34 / 0.45) 2.4rem, rgb(194 58 34 / 0.45) calc(2.4rem + 1px), transparent calc(2.4rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 1.85rem, rgb(37 70 184 / 0.13) 1.85rem calc(1.85rem + 1px));
+}
+
+/* A ticket stub with punched notches on both sides. */
+.ticket {
+  background: var(--sheet);
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* A rubber stamp: outlined, slightly faded and a little crooked. */
+.stamp {
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  opacity: 0.85;
+  rotate: var(--stamp-r, -2deg);
+}
+
+/* Pinned prints sit a little crooked and straighten under the pointer. */
+.print {
+  rotate: var(--r, 0deg);
+  transition: rotate 400ms cubic-bezier(0.2, 0.7, 0.2, 1), translate 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .print:hover {
+    rotate: 0deg;
+    translate: 0 -4px;
+  }
 }
 
 /* The name slides up word by word, each word clipped by its own line box. */
@@ -98,11 +163,23 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncG type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncB type='linear' slope='3.5' intercept='-1.25'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The one scroll effect: the ray tracer render sharpens as it comes into
+/* Scroll effects: sheets drop into place, and the ray tracer render sharpens as it comes into
    view. Only where the browser supports it and the visitor hasn't asked for
    reduced motion; everywhere else the image is simply sharp. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Sheets drop onto the desk and settle as they scroll into view. */
+    .drop {
+      animation: drop cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-duration: 1ms;
+      animation-timeline: view();
+      animation-range: entry 0px entry min(30vh, 220px);
+    }
+
+    .drop:focus-within {
+      animation: none;
+    }
+
     /* Ray tracer: blur and grain drop away in four passes as it scrolls in. */
     .render-in {
       view-timeline-name: --render;
@@ -121,6 +198,17 @@ body {
       animation-timeline: --render;
       animation-range: entry 0% entry 100%;
     }
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(36px) rotate(-3deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

@@ -45,7 +45,7 @@ export default function CopyEmail({ email }: { email: string }) {
             ? "Couldn't copy email address"
             : "Copy email address"
         }
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold text-muted transition hover:border-text hover:text-text active:scale-95"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ink/40 bg-sheet px-4 py-2 text-sm font-semibold text-muted transition hover:border-ink hover:text-ink active:scale-95"
       >
         {state === "copied" ? (
           <Check className="h-4 w-4" aria-hidden="true" />

@@ -1,56 +1,59 @@
+import type { CSSProperties } from "react";
+
 import { papers } from "@/app/data/research";
 
-import Entry, { EntryTitle } from "../entry";
 import Figure from "../figure";
 import TextLink from "../link";
+import { Paperclip } from "../marks";
 import Section from "../section";
 
 export default function Research() {
   return (
-    <Section id="research" title="Research">
-      <ul className="space-y-10">
-        {papers.map((paper) => (
-          <Entry key={paper.title} meta={paper.venue}>
-            <EntryTitle>{paper.title}</EntryTitle>
-            <p className="text-muted">
+    <Section id="research" number="03" title="Research">
+      {papers.map((paper) => (
+        <article
+          key={paper.title}
+          className="drop sheet print grid gap-10 p-7 sm:p-10 lg:grid-cols-2 lg:items-center"
+          style={{ "--r": "-0.5deg" } as CSSProperties}
+        >
+          <div>
+            <p className="stamp" style={{ "--stamp-r": "-3deg" } as CSSProperties}>
+              {paper.venue}
+              {paper.note && ` · ${paper.note}`}
+            </p>
+            <h3 className="mt-5 text-2xl leading-snug font-semibold tracking-tight">{paper.title}</h3>
+            <p className="mt-3 text-muted">
               {paper.authors.map((author, i) => (
                 <span key={author}>
                   {i > 0 && ", "}
-                  {author === paper.self ? (
-                    <span className="font-semibold text-text">{author}</span>
-                  ) : (
-                    author
-                  )}
+                  {author === paper.self ? <span className="font-semibold text-ink">{author}</span> : author}
                 </span>
               ))}
-              {paper.note && `. ${paper.note}.`}
             </p>
-            <div className="mt-5 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
-              <Figure
-                src={paper.image}
-                alt={paper.imageAlt}
-                width={800}
-                height={590}
-                fit="contain"
-              />
-              <ul className="space-y-4">
-                {paper.story.map((line, i) => (
-                  <li key={line} className={i === 0 ? "font-semibold" : ""}>
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+            <ul className="mt-6 space-y-3 font-mono text-[0.92rem] leading-relaxed">
+              {paper.story.map((line, i) => (
+                <li key={line} className={i === 0 ? "font-semibold" : "text-muted"}>
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
               {paper.links.map((link) => (
                 <TextLink key={link.label} href={link.href}>
                   {link.label}
                 </TextLink>
               ))}
             </p>
-          </Entry>
-        ))}
-      </ul>
+          </div>
+          {/* The paper's figure, clipped to the sheet. */}
+          <div className="relative">
+            <Paperclip className="absolute -top-9 right-10 z-10" />
+            <div className="sheet print border border-rule p-3" style={{ "--r": "2deg" } as CSSProperties}>
+              <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
+            </div>
+          </div>
+        </article>
+      ))}
     </Section>
   );
 }
