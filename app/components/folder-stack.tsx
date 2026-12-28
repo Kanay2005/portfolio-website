@@ -29,7 +29,7 @@ export default function FolderStack({ items, stickers }: { items: ReactNode[]; s
           </span>
           <span className="folder-front">
             <span className="folder-summary">
-              <span className="marker">{folder.summary}</span>
+              {folder.summary}
             </span>
             {stickers[i]}
           </span>

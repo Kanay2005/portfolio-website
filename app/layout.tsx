@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Martian_Mono } from "next/font/google";
 
 import Loader from "./components/loader";
 import { site } from "./data/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const martianMono = Martian_Mono({
+  variable: "--font-martian",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -28,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans text-[17px] leading-relaxed antialiased`}
+        className={`${martianMono.variable} font-sans text-base leading-relaxed antialiased`}
       >
         <a
           href="#content"

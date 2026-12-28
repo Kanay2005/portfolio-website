@@ -21,7 +21,7 @@ export default function FolderNav() {
       <nav aria-label="Folders" className="mx-auto flex max-w-6xl items-end px-3 sm:px-8">
         <FolderLink
           href="/"
-          className="mr-1 mb-1.5 grid h-8 shrink-0 place-items-center rounded-full border border-ink px-3 font-mono text-xs font-medium transition-colors hover:bg-ink hover:text-sheet sm:mr-4 sm:px-4"
+          className="mr-1 mb-1.5 grid h-8 shrink-0 place-items-center rounded-full border border-ink px-3 font-mono text-xs uppercase transition-colors hover:bg-ink hover:text-sheet sm:mr-4 sm:px-4"
         >
           <span className="sm:hidden">{initials}</span>
           <span className="hidden sm:inline">{site.name}</span>
@@ -35,11 +35,11 @@ export default function FolderNav() {
             className="tab nav-tab"
             style={{ "--folder": folder.color } as CSSProperties}
           >
-            <span className="whitespace-nowrap" style={{ viewTransitionName: `tab-${folder.slug}` }}>
+            <span className="brush whitespace-nowrap" style={{ viewTransitionName: `tab-${folder.slug}` }}>
               <span aria-hidden="true" className="hidden md:inline">
                 0{i + 1}{" "}
               </span>
-              <span className="brush">{folder.label}</span>
+              {folder.label}
             </span>
           </FolderLink>
         ))}

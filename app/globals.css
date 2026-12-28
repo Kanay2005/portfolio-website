@@ -27,7 +27,21 @@
   --color-rule: var(--rule);
   --color-blue: var(--blue);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-martian), ui-monospace, monospace;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+
+  /* Martian Mono is wide, so everything is set smaller than Tailwind's scale. */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.875rem;
+  --text-lg: 0.9375rem;
+  --text-xl: 1.0625rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.8rem;
+  --text-5xl: 2.4rem;
+  --text-6xl: 3.4rem;
+  --tracking-tight: -0.06em;
 }
 
 html {
@@ -37,6 +51,7 @@ html {
 body {
   color: var(--ink);
   background-color: var(--desk);
+  letter-spacing: -0.045em;
 }
 
 :root[data-loaded] {
@@ -55,10 +70,11 @@ body {
 /* In the components layer so Tailwind utilities can still override them. */
 @layer components {
   .display {
-    font-family: var(--font-geist-mono), monospace;
-    font-weight: 500;
-    line-height: 1;
+    font-family: var(--font-martian), monospace;
+    font-weight: 400;
+    line-height: 1.1;
     letter-spacing: -0.05em;
+    text-transform: uppercase;
   }
 
   /* A folder tab. The two pseudo-elements are the curved shoulders, --s wide,
@@ -92,14 +108,36 @@ body {
   /* Home page: folders overlap by one tab height, and their tabs step across
      from left to right. */
   .folder-stack {
-    --tab: 3rem;
-    --step: 6.5rem;
+    /* The folders share whatever height the header leaves (cqh is 1% of the
+       stack's height), so the home page always fits the window. */
+    --tab: clamp(1.9rem, 14cqh, 3rem);
+    --step: calc((100cqh - var(--tab)) / 4);
     --shoulder: 1.75rem;
+    container-type: size;
     --tab-w: 46%;
     --shift: 18%;
     display: flex;
     flex: 1;
     flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Exactly one window tall. It only scrolls in windows too short to hold it. */
+  .home {
+    display: flex;
+    flex-direction: column;
+    height: max(100dvh, 19rem);
+    overflow: clip;
+  }
+
+  .home-name {
+    font-size: min(11.5vw, 9vh);
+  }
+
+  @media (width >= 48rem) {
+    .home-name {
+      font-size: clamp(2rem, min(6.5vw, 11vh), 6rem);
+    }
   }
 
   /* Only the drawn shape is clickable, not the gap beside the tab, so the
@@ -108,7 +146,7 @@ body {
     position: relative;
     display: block;
     pointer-events: none;
-    transition: translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: translate 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .folder + .folder {
@@ -143,11 +181,12 @@ body {
     /* Above the tab's shoulders, which it can reach on very narrow phones. */
     position: relative;
     z-index: 1;
-    font-family: var(--font-geist-mono), monospace;
-    font-size: clamp(0.95rem, 4.6vw, 1.15rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    font-family: var(--font-martian), monospace;
+    font-size: min(4.1vw, 1.15rem, var(--tab) * 0.55);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 
@@ -156,7 +195,7 @@ body {
     display: block;
     min-height: var(--step);
     margin-top: -1px;
-    padding: 0.6rem 1.25rem;
+    padding: 0.4rem 1.25rem;
     background: var(--folder);
   }
 
@@ -171,9 +210,11 @@ body {
 
   .folder-summary {
     display: block;
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 0.8rem;
+    font-family: var(--font-martian), monospace;
+    font-size: 0.7rem;
+    font-stretch: 75%;
     line-height: 1.5;
+    text-wrap: balance;
   }
 
   /* Things poking out from behind the front of a folder. */
@@ -193,8 +234,7 @@ body {
 
   @media (width >= 48rem) {
     .folder-stack {
-      --tab: 4.5rem;
-      --step: 7.75rem;
+      --tab: clamp(2rem, 14cqh, 4.5rem);
       --shoulder: clamp(1.4rem, 3vw, 2.75rem);
       --tab-w: 25%;
       --shift: 23.5%;
@@ -205,7 +245,7 @@ body {
     }
 
     .folder-label {
-      font-size: clamp(1.25rem, 2.5vw, 2.4rem);
+      font-size: min(2.4vw, 2.4rem, var(--tab) * 0.6);
     }
 
     .folder-front {
@@ -215,7 +255,7 @@ body {
     .folder-summary {
       width: calc(var(--tab-w) - 2 * var(--shoulder));
       margin-left: calc(2% + var(--i) * var(--shift) + var(--shoulder));
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       text-align: center;
     }
 
@@ -243,8 +283,10 @@ body {
   }
 
   @media (hover: hover) {
+    /* Springs up past its resting place and settles; drops back plainly. */
     .folder:hover {
-      translate: 0 -0.6rem;
+      translate: 0 calc(-0.5rem - 0.4vw);
+      transition: translate 620ms linear(0, 1.32 20%, 0.72 42%, 1.16 64%, 0.98 84%, 1);
     }
 
     .folder:hover .folder-item {
@@ -254,7 +296,19 @@ body {
     .folder:hover .taped {
       animation: swing 900ms steps(9) both;
     }
+  }
 
+  /* Short windows: keep the tabs and pictures, drop the small print. */
+  @media (height < 36rem) {
+    .folder-summary {
+      display: none;
+    }
+  }
+
+  @media (height < 30rem), (width < 48rem) and (height < 46rem) {
+    .folder .sticker {
+      display: none;
+    }
   }
 
   .folder:focus-visible {
@@ -273,10 +327,12 @@ body {
     display: grid;
     place-items: center;
     height: 2.4rem;
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-family: var(--font-martian), monospace;
+    font-size: 0.68rem;
+    font-stretch: 75%;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
     transition: height 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
@@ -297,12 +353,13 @@ body {
     .nav-tab {
       --s: 1.4rem;
       flex: 0 1 8.5rem;
-      font-size: 0.875rem;
+      font-size: 0.75rem;
+      font-stretch: 100%;
     }
 
     .nav-tab[aria-current] {
       height: 3.4rem;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
     }
   }
 
@@ -325,15 +382,14 @@ body {
   .brush::after {
     content: "";
     position: absolute;
-    top: 92%;
-    right: -0.25em;
-    left: -0.15em;
-    height: max(0.24em, 6px);
+    top: 96%;
+    right: -0.16em;
+    left: -0.16em;
+    height: max(0.26em, 5px);
     background: var(--ink);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 70 6 110 4S180 3 197 6L190 8 199 10C170 10 150 13 120 13L128 15C90 15 50 17 14 18L20 14 4 14 9 11Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 70 6 110 4S180 3 197 6L190 8 199 10C170 10 150 13 120 13L128 15C90 15 50 17 14 18L20 14 4 14 9 11Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M1 4C40 2 90 3 130 2S185 2 199 3L193 6 200 9C186 11 176 10 168 12L176 14C120 15 70 16 30 18L12 19 16 16 2 17 6 13 0 11 4 8Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M1 4C40 2 90 3 130 2S185 2 199 3L193 6 200 9C186 11 176 10 168 12L176 14C120 15 70 16 30 18L12 19 16 16 2 17 6 13 0 11 4 8Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
     clip-path: inset(0 100% 0 0);
-    transition: clip-path 260ms steps(7);
   }
 
   a:hover > .brush::after,
@@ -341,6 +397,7 @@ body {
   a:hover > * > * > .brush::after,
   a:focus-visible .brush::after {
     clip-path: inset(0);
+    transition: clip-path 280ms steps(5) 60ms;
   }
 
   /* Highlighter pen, swept across from the left. */
@@ -350,13 +407,29 @@ body {
     transition: background-size 280ms steps(8);
   }
 
-  /* On the coloured card itself, the pen is white. */
-  .folder .marker {
-    --pen: rgb(255 255 255 / 0.65);
+  /* Links are swept with a yellow highlighter, rough at the edges and a little
+     bigger than the words. */
+  .marker-link {
+    margin-inline: -0.35em;
+    padding: 0.2em 0.35em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M1 3 30 1 62 3 99 1 98 11 100 20 98 28 64 27 36 30 2 28 0 17Z' fill='%23fff0a3'/%3E%3C/svg%3E") 0 50% / 0 100% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: none;
   }
 
-  .marker-link:hover,
-  .folder:hover .marker,
+  .marker-link:is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+    transition: background-size 240ms steps(5);
+  }
+
+  .marker-link svg {
+    display: inline;
+    width: 0.62em;
+    margin-left: 0.3em;
+    vertical-align: 0.05em;
+  }
+
   .plays:hover h2 .marker,
   .marker-in {
     background-size: 100% 82%;
@@ -561,10 +634,10 @@ body {
     top: 104%;
     right: -0.1em;
     left: -0.05em;
-    height: 0.16em;
+    height: 0.2em;
     background: var(--ink);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 70 6 110 4S180 3 197 6L190 8 199 10C170 10 150 13 120 13L128 15C90 15 50 17 14 18L20 14 4 14 9 11Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 70 6 110 4S180 3 197 6L190 8 199 10C170 10 150 13 120 13L128 15C90 15 50 17 14 18L20 14 4 14 9 11Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M1 4C40 2 90 3 130 2S185 2 199 3L193 6 200 9C186 11 176 10 168 12L176 14C120 15 70 16 30 18L12 19 16 16 2 17 6 13 0 11 4 8Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M1 4C40 2 90 3 130 2S185 2 199 3L193 6 200 9C186 11 176 10 168 12L176 14C120 15 70 16 30 18L12 19 16 16 2 17 6 13 0 11 4 8Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
     animation: paint 420ms steps(9) calc(var(--load) + var(--letters) * 45ms + 160ms) backwards;
   }
 
@@ -703,7 +776,7 @@ body {
     border: 1px solid var(--ink);
     border-radius: 999px;
     background: var(--sheet);
-    font-family: var(--font-geist-mono), monospace;
+    font-family: var(--font-martian), monospace;
     font-size: 0.75rem;
     line-height: 1;
     transition:

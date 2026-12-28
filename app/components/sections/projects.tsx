@@ -64,7 +64,7 @@ export default function Projects() {
             {!project.image && project.stat && (
               <p className="error-bar relative flex flex-col justify-center bg-(--folder) px-6 py-10 sm:px-10 sm:py-14">
                 <span className="error-fill" aria-hidden="true" />
-                <span className="display relative text-8xl sm:text-[10rem]">{project.stat.value}</span>
+                <span className="display relative text-7xl sm:text-[9rem]">{project.stat.value}</span>
                 <span className="relative mt-3 font-mono text-sm">{project.stat.label}</span>
               </p>
             )}
