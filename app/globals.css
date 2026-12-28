@@ -62,7 +62,8 @@ body {
   background-color: color-mix(in srgb, var(--blue) 25%, transparent);
 }
 
-:focus-visible {
+/* Folders outline their name instead. */
+:focus-visible:not(.folder) {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
@@ -252,9 +253,9 @@ body {
     }
 
     .folder-summary {
-      width: max(15%, 9.5rem);
+      width: 24%;
       margin-left: calc(var(--x) + var(--shoulder));
-      font-size: 0.75rem;
+      font-size: 0.8rem;
     }
 
     .folder-item,
@@ -268,15 +269,15 @@ body {
     }
 
     .folder:nth-child(2) {
-      --item-x: 24%;
+      --item-x: 33%;
     }
 
     .folder:nth-child(3) {
-      --item-x: 72.5%;
+      --item-x: 82%;
     }
 
     .folder:nth-child(4) {
-      --item-x: 25%;
+      --item-x: 33%;
     }
   }
 
@@ -296,15 +297,22 @@ body {
     }
   }
 
-  /* Short windows: keep the tabs and pictures, drop the small print. */
-  @media (height < 36rem) {
-    .folder-summary {
+  /* Only the photo always shows. The other pictures wait inside their folders
+     and slide up when it's hovered or focused. */
+  .folder:not(:first-child, :hover, :focus-visible) .folder-item {
+    translate: 0 110%;
+  }
+
+  /* Touch screens have no hover, so there they are left out. */
+  @media (hover: none) {
+    .folder:not(:first-child) .folder-item {
       display: none;
     }
   }
 
-  @media (height < 30rem), (width < 48rem) and (height < 46rem) {
-    .folder .sticker {
+  /* Short windows: keep the tabs, drop the small print. */
+  @media (height < 36rem) {
+    .folder-summary {
       display: none;
     }
   }
@@ -429,12 +437,11 @@ body {
     vertical-align: 0.05em;
   }
 
-  .plays:hover h2 .marker,
   .marker-in {
     background-size: 100% 82%;
   }
 
-  /* A small printed label. */
+  /* A small printed label, for the loader. */
   .label-paper {
     display: block;
     padding: 0.4rem;
@@ -447,130 +454,10 @@ body {
     width: 100%;
   }
 
-  /* Labels hold still until --play says otherwise. Pausing keeps the frame
-     they stopped on. */
-  .sticker {
-    --play: paused;
-    position: absolute;
-    z-index: 1;
-    cursor: grab;
-    pointer-events: auto;
-    user-select: none;
-    rotate: var(--tilt);
-    transition:
-      translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      rotate 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 250ms;
-  }
-
-  li > .sticker:first-child {
-    position: relative;
-  }
-
-  .sticker:hover {
-    rotate: 0deg;
-  }
-
-  .sticker[data-held] {
-    cursor: grabbing;
-    box-shadow: 0 8px 16px -4px rgb(0 0 0 / 0.35);
-    transition-duration: 0ms, 250ms, 250ms;
-  }
-
-  :is(.folder, .plays):hover .sticker,
-  .folder:focus-visible .sticker,
-  .sticker:hover,
-  .sticker[data-live] {
-    --play: running;
-  }
-
-  .sticker [class*="a-"] {
-    animation-duration: 1s;
-    animation-iteration-count: infinite;
-    animation-timing-function: step-end;
-    animation-play-state: var(--play);
-    transform-box: view-box;
-  }
-
-  .sticker .a-breath {
-    animation-name: breath;
-    animation-duration: 2.4s;
-    animation-timing-function: steps(18);
-  }
-
-  .sticker .a-frame {
-    animation-name: frame;
-    animation-duration: 1.6s;
-    opacity: 0;
-  }
-
-  .sticker .a-frame:nth-child(1) {
-    opacity: 1;
-  }
-
-  .sticker .a-frame:nth-child(2) {
-    animation-delay: -1.2s;
-  }
-
-  .sticker .a-frame:nth-child(3) {
-    animation-delay: -0.8s;
-  }
-
-  .sticker .a-frame:nth-child(4) {
-    animation-delay: -0.4s;
-  }
-
-  .sticker .a-turn {
-    animation-name: turn;
-    animation-duration: 1.8s;
-    transform-origin: 49.5px 49.5px;
-  }
-
-  .sticker .a-print {
-    animation-name: print;
-    animation-duration: 2s;
-  }
-
-  .sticker .a-dial {
-    animation-name: dial;
-    animation-duration: 2.4s;
-    animation-timing-function: steps(24);
-    /* Rests two thirds full. */
-    animation-delay: -1.6s;
-  }
-
-  .sticker .a-spin {
-    animation-name: spin;
-    animation-duration: 6s;
-    animation-timing-function: steps(48);
-    transform-origin: 50px 50px;
-  }
-
   @media (hover: hover) {
-    .swings {
-      transform-origin: 85% 0;
-    }
-
-    .swings:hover {
-      animation: swing 900ms steps(9) both;
-    }
-
-    .postcard:hover .postmark {
-      animation: thump 260ms steps(4) both;
-    }
-
     .plays:hover .error-fill {
       animation: error-drop 1s steps(12) both;
     }
-  }
-
-  .postmark {
-    position: absolute;
-    top: 38%;
-    right: 45%;
-    width: 8rem;
-    opacity: 0;
-    rotate: -14deg;
   }
 
   /* The baseline's error fills the panel; the model's is the sliver left over. */
@@ -582,8 +469,7 @@ body {
     transform-origin: 0 0;
   }
 
-  /* On arrival the folders slide up in turn, then things pop out of them and
-     the stickers are slapped on. */
+  /* On arrival the folders slide up in turn, then the photo pops up. */
   .folder {
     animation: folder-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--load) + var(--i) * 70ms) backwards;
   }
@@ -595,10 +481,6 @@ body {
   /* Coming back, the whole stack rises as one in the page transition. */
   :root[data-loaded] .folder {
     animation: none;
-  }
-
-  .folder .sticker {
-    animation: slap 180ms steps(3) calc(var(--load) + 620ms + var(--i) * 90ms) backwards;
   }
 
   /* Type that writes itself: each letter waits its turn, and shows as a solid
@@ -677,21 +559,8 @@ body {
     animation: hand-draw 700ms steps(14) calc(var(--load) + 900ms) backwards;
   }
 
-  /* Faint construction lines down the page. */
-  .guides {
-    background:
-      linear-gradient(var(--rule), var(--rule)) 0 0 / 1px 100% no-repeat,
-      linear-gradient(var(--rule), var(--rule)) 100% 0 / 1px 100% no-repeat;
-  }
-
-  @media (width < 74rem) {
-    .guides {
-      background: none;
-    }
-  }
-
   .folder-sheet {
-      view-transition-name: sheet;
+    view-transition-name: sheet;
   }
 
   .folder-bar {
@@ -848,11 +717,6 @@ body {
     animation-delay: 420ms;
   }
 
-  /* The frames in the loader just show their first drawing. */
-  .loader .a-frame:not(:first-child) {
-    opacity: 0;
-  }
-
   /* A strip of masking tape across the top edge. Turn it with --tape-r and
      move it with --tape-x. */
   .taped::before {
@@ -945,7 +809,7 @@ body {
   }
 }
 
-/* Hangs from its tape or clip. */
+/* Hangs from its tape. */
 @keyframes swing {
   0%,
   100% {
@@ -962,88 +826,9 @@ body {
   }
 }
 
-@keyframes thump {
-  from {
-    opacity: 0;
-    scale: 1.8;
-  }
-  to {
-    opacity: 0.75;
-    scale: 1;
-  }
-}
-
 @keyframes error-drop {
   from {
     transform: scaleX(1);
-  }
-}
-
-@keyframes breath {
-  to {
-    transform: translateX(-44px);
-  }
-}
-
-@keyframes frame {
-  0% {
-    opacity: 1;
-  }
-  25%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes turn {
-  25% {
-    transform: rotate(90deg);
-  }
-  50% {
-    transform: rotate(180deg);
-  }
-  75% {
-    transform: rotate(270deg);
-  }
-}
-
-@keyframes print {
-  0%,
-  100% {
-    transform: none;
-  }
-  10% {
-    transform: translateY(-58px);
-  }
-  22% {
-    transform: translateY(-46px);
-  }
-  34% {
-    transform: translateY(-34px);
-  }
-  46% {
-    transform: translateY(-22px);
-  }
-  58% {
-    transform: translateY(-10px);
-  }
-  70% {
-    transform: none;
-  }
-}
-
-@keyframes dial {
-  from {
-    stroke-dasharray: 0 24;
-  }
-  to {
-    stroke-dasharray: 24 24;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -1200,10 +985,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .sticker * {
-    animation: none !important;
   }
 
   .loader {

@@ -10,7 +10,7 @@ import { withPageTransition } from "@/app/lib/page-transition";
 export default function FolderLink({ href, ...props }: ComponentProps<typeof Link> & { href: string }) {
   const router = useRouter();
   const click = (event: MouseEvent<HTMLAnchorElement>) => {
-    // Leave new-tab clicks, and drags a sticker has cancelled, alone.
+    // Leave new-tab clicks alone.
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     withPageTransition(() => router.push(href));

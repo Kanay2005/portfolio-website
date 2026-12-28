@@ -21,12 +21,6 @@ export function Postage({ className = "" }: { className?: string }) {
       <span className="postage grid h-24 w-20 place-items-center sm:h-32 sm:w-24">
         <span className="h-11 w-11 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#c9ccd1_35%,#5a5e66_75%,var(--ink))] sm:h-14 sm:w-14" />
       </span>
-      {/* Cancels the stamp when the postcard is hovered. */}
-      <svg viewBox="0 0 120 60" className="postmark" fill="none" stroke="var(--ink)" strokeWidth="2.5">
-        <circle cx="30" cy="30" r="26" />
-        <circle cx="30" cy="30" r="17" />
-        <path d="M58 14q8-6 16 0t16 0 16 0M60 25q8-6 16 0t16 0 16 0M60 36q8-6 16 0t16 0 16 0M58 47q8-6 16 0t16 0 16 0" />
-      </svg>
     </span>
   );
 }

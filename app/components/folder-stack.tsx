@@ -6,9 +6,9 @@ import FolderLink from "./folder-link";
 
 /**
  * The home page's stack of folders, each a link to its page. `items` are the
- * things poking out of each folder and `stickers` the labels on its front.
+ * things inside each folder.
  */
-export default function FolderStack({ items, stickers }: { items: ReactNode[]; stickers: ReactNode[] }) {
+export default function FolderStack({ items }: { items: ReactNode[] }) {
   return (
     <nav aria-label="Folders" className="folder-stack">
       {folders.map((folder, i) => (
@@ -28,10 +28,7 @@ export default function FolderStack({ items, stickers }: { items: ReactNode[]; s
             </span>
           </span>
           <span className="folder-front">
-            <span className="folder-summary">
-              {folder.summary}
-            </span>
-            {stickers[i]}
+            <span className="folder-summary">{folder.summary}</span>
           </span>
         </FolderLink>
       ))}

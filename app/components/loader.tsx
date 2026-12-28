@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 
 import { pageArrived } from "@/app/lib/page-transition";
 
-import { Breath, Page, Postmark, Rays } from "./sticker-art";
+import { Breath, Page, Postmark, Rays } from "./loader-art";
 
 /**
  * A few labels flicking past while the first page settles. It lives in the

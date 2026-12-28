@@ -1,17 +1,7 @@
-import type { ReactNode } from "react";
-
 import { type Project, projects } from "@/app/data/projects";
 
 import Figure from "../figure";
 import TextLink from "../link";
-import Sticker from "../sticker";
-import { Blocks, Dial, Receipt } from "../sticker-art";
-
-const stickers: Record<string, ReactNode> = {
-  "Tetris bot": <Blocks />,
-  LedgerMind: <Receipt />,
-  "Calorie tracker": <Dial />,
-};
 
 /** The project text with its headline result in bold and marked with highlighter. */
 function Text({ project }: { project: Project }) {
@@ -75,13 +65,8 @@ export default function Projects() {
         ))}
       </ul>
       <ul className="mt-14 grid gap-x-10 gap-y-10 rule pt-10 sm:mt-20 md:grid-cols-3">
-        {rest.map((project, i) => (
-          <li key={project.title} className="plays">
-            {stickers[project.title] && (
-              <Sticker tilt={[-2, 2, -3][i % 3]} className="mb-6 w-22">
-                {stickers[project.title]}
-              </Sticker>
-            )}
+        {rest.map((project) => (
+          <li key={project.title}>
             <Details project={project} />
           </li>
         ))}

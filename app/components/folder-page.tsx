@@ -14,7 +14,7 @@ export default function FolderPage({ slug, children }: { slug: Folder["slug"]; c
 
   return (
     <div className="folder-sheet flex flex-1 flex-col bg-sheet" style={{ "--folder": folder.color } as CSSProperties}>
-      <div className="guides mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-8">
         <main id="content" className="flex-1 pt-12 pb-16 sm:pt-20 sm:pb-24">
           <h1 className="display text-4xl sm:text-6xl">
             <span className="title-brush" style={{ "--letters": folder.title.length } as CSSProperties}>
