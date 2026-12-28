@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Muted card-stock folders on a pale desk, off-white paper inside. */
+/* Bright card-stock folders on a pale desk, off-white paper inside. */
 :root {
-  --desk: #f2f2ef;
+  --desk: #eeeeeb;
   --sheet: #fdfdfa;
   --ink: #17181a;
   --muted: #5f6165;
   --rule: #cfd0cc;
   --red: #a8321c;
   --blue: #2546b8;
-  --green: #a5c4b2;
-  --marigold: #ecdc9c;
-  --lilac: #c3cbe2;
-  --coral: #e2a58d;
+  --green: #7fdcaa;
+  --marigold: #ffd95c;
+  --lilac: #b8c6ff;
+  --coral: #ff9a86;
   --tape: rgb(222 220 208 / 0.88);
   /* How long page entrances wait for the loader. */
   --load: 700ms;
@@ -95,8 +95,8 @@ body {
     width: var(--s);
     height: 100%;
     background: var(--folder);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100C55 100 45 0 100 0V100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100C55 100 45 0 100 0V100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100C48 100 42 0 100 0V100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100C48 100 42 0 100 0V100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   }
 
   .tab::after {
@@ -128,16 +128,6 @@ body {
     flex-direction: column;
     height: max(100dvh, 19rem);
     overflow: clip;
-  }
-
-  .home-name {
-    font-size: min(11.5vw, 9vh);
-  }
-
-  @media (width >= 48rem) {
-    .home-name {
-      font-size: clamp(2rem, min(6.5vw, 11vh), 6rem);
-    }
   }
 
   /* Only the drawn shape is clickable, not the gap beside the tab, so the
@@ -235,17 +225,26 @@ body {
   @media (width >= 48rem) {
     .folder-stack {
       --tab: clamp(2rem, 14cqh, 4.5rem);
-      --shoulder: clamp(1.4rem, 3vw, 2.75rem);
-      --tab-w: 25%;
-      --shift: 23.5%;
+      --shoulder: 5vw;
+      --tab-w: 47%;
+    }
+
+    /* Two columns of tabs, taking turns. */
+    .folder {
+      --x: 1.5%;
+    }
+
+    .folder:nth-child(even) {
+      --x: 51.5%;
     }
 
     .folder-tab {
-      margin-left: calc(2% + var(--i) * var(--shift) + var(--shoulder));
+      justify-items: start;
+      margin-left: calc(var(--x) + var(--shoulder));
     }
 
     .folder-label {
-      font-size: min(2.4vw, 2.4rem, var(--tab) * 0.6);
+      font-size: min(3.3vw, 3.4rem, var(--tab) * 0.68);
     }
 
     .folder-front {
@@ -253,10 +252,9 @@ body {
     }
 
     .folder-summary {
-      width: calc(var(--tab-w) - 2 * var(--shoulder));
-      margin-left: calc(2% + var(--i) * var(--shift) + var(--shoulder));
+      width: max(15%, 9.5rem);
+      margin-left: calc(var(--x) + var(--shoulder));
       font-size: 0.75rem;
-      text-align: center;
     }
 
     .folder-item,
@@ -266,19 +264,19 @@ body {
     }
 
     .folder:nth-child(1) {
-      --item-x: 74%;
+      --item-x: 68%;
     }
 
     .folder:nth-child(2) {
-      --item-x: 78%;
+      --item-x: 24%;
     }
 
     .folder:nth-child(3) {
-      --item-x: 6%;
+      --item-x: 72.5%;
     }
 
     .folder:nth-child(4) {
-      --item-x: 33%;
+      --item-x: 25%;
     }
   }
 
@@ -347,11 +345,12 @@ body {
   .nav-tab[aria-current] {
     z-index: 1;
     height: 3rem;
+    font-size: 0.8rem;
   }
 
   @media (width >= 40rem) {
     .nav-tab {
-      --s: 1.4rem;
+      --s: 1.7rem;
       flex: 0 1 8.5rem;
       font-size: 0.75rem;
       font-stretch: 100%;
@@ -359,7 +358,7 @@ body {
 
     .nav-tab[aria-current] {
       height: 3.4rem;
-      font-size: 0.95rem;
+      font-size: 1.15rem;
     }
   }
 
@@ -703,8 +702,7 @@ body {
   }
 
   .folder-sheet {
-    border-top: 0.6rem solid var(--folder);
-    view-transition-name: sheet;
+      view-transition-name: sheet;
   }
 
   .folder-bar {

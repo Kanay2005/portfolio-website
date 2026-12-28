@@ -6,7 +6,7 @@ import { site } from "@/app/data/site";
 import FolderLink from "./folder-link";
 import Typed from "./typed";
 
-/** The page inside a folder: a strip of its card stock, then a sheet of paper. */
+/** The page inside a folder: a sheet of paper that its tab runs into. */
 export default function FolderPage({ slug, children }: { slug: Folder["slug"]; children: ReactNode }) {
   const index = folders.findIndex((folder) => folder.slug === slug);
   const folder = folders[index];

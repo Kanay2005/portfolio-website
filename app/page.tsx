@@ -46,51 +46,54 @@ export default function Home() {
   // Labels on the front of each folder, about what's inside.
   const stickers = [
     <Fragment key="work">
-      <Sticker tilt={-3} className="right-[4%] top-2 w-10 md:right-auto md:left-[53%] md:top-[1.6vh] md:w-[min(5.3vw,4.75rem,9vh)]">
+      <Sticker tilt={-3} className="right-[4%] top-2 w-10 md:right-auto md:left-[32%] md:top-[-4.5vh] md:w-[min(5.3vw,4.75rem,9vh)]">
         <Breath />
       </Sticker>
-      <Sticker tilt={2} className="left-[62%] top-[1.6vh] w-[min(5.3vw,4.75rem,9vh)] max-md:hidden">
+      <Sticker tilt={2} className="left-[37.5%] top-[-4.5vh] w-[min(5.3vw,4.75rem,9vh)] max-md:hidden">
         <Tangent />
       </Sticker>
     </Fragment>,
     <Fragment key="projects">
-      <Sticker tilt={2} className="left-[78%] top-[1.6vh] w-[min(5.3vw,4.75rem,9vh)] max-md:hidden">
+      <Sticker tilt={2} className="left-[82.5%] top-[-4.5vh] w-[min(5.3vw,4.75rem,9vh)] max-md:hidden">
         <Rays />
       </Sticker>
-      <Sticker tilt={-3} className="left-[87%] top-[1.6vh] w-[min(5.3vw,4.75rem,9vh)] max-md:hidden">
+      <Sticker tilt={-3} className="left-[88%] top-[-4.5vh] w-[min(5.3vw,4.75rem,9vh)] max-md:hidden">
         <Blocks />
       </Sticker>
     </Fragment>,
-    <Sticker key="research" tilt={-2} className="right-[6%] top-2 w-10 md:right-auto md:left-[13%] md:top-[1.6vh] md:w-[min(5.3vw,4.75rem,9vh)]">
+    <Sticker key="research" tilt={-2} className="right-[6%] top-2 w-10 md:right-auto md:left-[34%] md:top-[-4.5vh] md:w-[min(5.3vw,4.75rem,9vh)]">
       <Page />
     </Sticker>,
-    <Sticker key="contact" tilt={3} className="right-[6%] top-8 w-[min(4rem,8vh)] md:right-auto md:left-[56%] md:top-[1.6vh] md:w-[min(5.3vw,4.75rem,9vh)]">
+    <Sticker key="contact" tilt={3} className="right-[6%] top-8 w-[min(4rem,8vh)] md:right-auto md:left-[85%] md:top-[-4.5vh] md:w-[min(5.3vw,4.75rem,9vh)]">
       <Postmark />
     </Sticker>,
   ];
 
   return (
     <div className="home">
-      <header className="w-full px-5 pt-[min(1.5rem,3vh)] pb-[clamp(1rem,7vh,4rem)] sm:px-[4vw] md:pt-[min(2rem,4vh)] md:pb-[clamp(0.75rem,4vh,2.5rem)]">
-        <div className="flex items-start justify-between gap-6">
-          <h1 className="display home-name">{site.name}</h1>
-          <p className="hidden border border-ink px-3 py-1.5 font-mono text-xs leading-snug uppercase md:block">
-            Sydney{" "}
-            <SydneyClock />
+      {/* A slim bar. On phones the intro and links drop below its line. */}
+      <header className="pb-[clamp(2.5rem,11vh,6rem)] md:pb-[clamp(2rem,13vh,9rem)]">
+        <div className="items-center gap-x-[3vw] border-ink md:flex md:border-b md:px-[4vw] md:py-[min(1.25rem,2.5vh)]">
+          <div className="flex items-center justify-between gap-4 border-b border-ink px-5 py-3 md:contents">
+            <h1 className="display text-2xl whitespace-nowrap lg:text-3xl">{site.name}</h1>
+            <p className="border border-ink px-2.5 py-1.5 text-xs leading-none whitespace-nowrap uppercase md:order-3 md:max-lg:hidden">
+              Sydney{" "}
+              <SydneyClock />
+            </p>
+          </div>
+          <div className="px-5 pt-[min(1rem,2vh)] text-sm leading-relaxed md:max-w-lg md:flex-1 md:p-0 md:text-xs md:leading-relaxed xl:text-sm">
+            {site.intro.map((paragraph) => (
+              <p key={paragraph}>
+                <Typed speed={11}>{paragraph}</Typed>
+              </p>
+            ))}
+          </div>
+          <p className="flex gap-x-5 px-5 pt-[min(0.75rem,1.5vh)] text-xs md:order-2 md:ml-auto md:p-0 xl:text-sm">
+            <TextLink href={withBasePath(site.resume)}>Résumé</TextLink>
+            <TextLink href={site.github}>GitHub</TextLink>
+            <TextLink href={site.linkedin}>LinkedIn</TextLink>
           </p>
         </div>
-        <div className="mt-[min(1.25rem,2vh)] max-w-2xl space-y-4 text-base leading-relaxed lg:text-xl">
-          {site.intro.map((paragraph) => (
-            <p key={paragraph}>
-              <Typed speed={11}>{paragraph}</Typed>
-            </p>
-          ))}
-        </div>
-        <p className="mt-[min(1.25rem,2vh)] flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm">
-          <TextLink href={withBasePath(site.resume)}>Résumé (PDF)</TextLink>
-          <TextLink href={site.github}>GitHub</TextLink>
-          <TextLink href={site.linkedin}>LinkedIn</TextLink>
-        </p>
       </header>
       <main id="content" className="flex min-h-0 flex-1 flex-col">
         <FolderStack items={items} stickers={stickers} />
