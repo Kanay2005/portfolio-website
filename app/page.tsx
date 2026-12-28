@@ -12,6 +12,13 @@ import { projects } from "./data/projects";
 import { papers } from "./data/research";
 import { site } from "./data/site";
 import { withBasePath } from "./lib/base-path";
+import { pageMetadata } from "./lib/metadata";
+
+export const metadata = pageMetadata({
+  title: `${site.name} | Software Engineer`,
+  description: site.description,
+  path: "",
+});
 
 export default function Home() {
   const render = projects.find((project) => project.image)?.image;

@@ -41,6 +41,9 @@ page under `app/(folders)/`. Colours live as CSS variables in `app/globals.css`
 Adding a project image: drop a WebP into `public/`, sized to about 1200px on its
 long edge — GitHub Pages serves these as-is, with no image optimizer in front.
 
+`public/preview.png` is the picture shown when the site is shared: a 1200 x 630
+screenshot of the home page.
+
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/nextjs.yml`, which lints, type

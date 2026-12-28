@@ -1,6 +1,6 @@
 export const site = {
   name: "Kanay Gupta",
-  // Used by Next to resolve Open Graph image URLs to absolute ones.
+  // The live address, without a trailing slash. Used for link previews.
   url: "https://kanay2005.github.io/portfolio-website",
   description:
     "Software engineering intern at ResMed and Honours Computer Science student at UNSW, researching how language models explain satire.",
@@ -19,4 +19,6 @@ export const site = {
   github: "https://github.com/Kanay2005",
   resume: "/Resume.pdf",
   profileImage: "/profilePicture.webp",
+  /** 1200 x 630 picture shown when the site is shared. A PNG, since not every app shows WebP. */
+  previewImage: "/preview.png",
 } as const;

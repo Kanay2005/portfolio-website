@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   // Static HTML export — GitHub Pages has no Node runtime.
   output: "export",
   basePath,
+  // Write work/index.html rather than work.html next to a work/ folder, so the
+  // host never has to choose between them.
+  trailingSlash: true,
   // The export target cannot run Next's image optimizer.
   images: { unoptimized: true },
   // Don't write AGENTS.md / CLAUDE.md into the repo on `next dev`.

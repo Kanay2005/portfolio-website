@@ -15,31 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = `${site.name} | Software Engineer`;
-
-// Absolute on purpose: site.url already includes the GitHub Pages path prefix,
-// so resolving a relative path against metadataBase would repeat it.
-const ogImage = `${site.url}${site.profileImage}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title,
-  description: site.description,
   authors: [{ name: site.name, url: site.linkedin }],
-  openGraph: {
-    type: "profile",
-    title,
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    images: [{ url: ogImage, width: 640, height: 640, alt: site.name }],
-  },
-  twitter: {
-    card: "summary",
-    title,
-    description: site.description,
-    images: [ogImage],
-  },
 };
 
 export default function RootLayout({
