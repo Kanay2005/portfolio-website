@@ -38,23 +38,21 @@ export default function Home() {
 
   return (
     <div className="home">
-      {/* A slim bar. On phones the intro and links drop below its line. */}
-      <header className="pb-[clamp(2.5rem,11vh,6rem)] md:pb-[clamp(2rem,13vh,9rem)]">
-        <div className="items-center gap-x-[3vw] border-ink md:flex md:border-b md:px-[4vw] md:py-[min(1.25rem,2.5vh)]">
-          <h1 className="display border-b border-ink px-5 py-3 text-2xl whitespace-nowrap md:border-0 md:p-0 lg:text-3xl">{site.name}</h1>
-          <div className="px-5 pt-[min(1rem,2vh)] text-sm leading-relaxed md:max-w-lg md:flex-1 md:p-0 md:text-xs md:leading-relaxed xl:text-sm">
-            {site.intro.map((paragraph) => (
-              <p key={paragraph}>
-                <Typed speed={11}>{paragraph}</Typed>
-              </p>
-            ))}
-          </div>
-          <p className="flex gap-x-5 px-5 pt-[min(0.75rem,1.5vh)] text-xs md:ml-auto md:p-0 xl:text-sm">
-            <TextLink href={withBasePath(site.resume)}>Résumé</TextLink>
-            <TextLink href={site.github}>GitHub</TextLink>
-            <TextLink href={site.linkedin}>LinkedIn</TextLink>
-          </p>
+      {/* A slim bar with the intro under it. On phones the links come last. */}
+      <header className="grid pb-[clamp(2.5rem,9vh,5rem)] md:grid-cols-[1fr_auto] md:pb-[clamp(1.5rem,7vh,5rem)]">
+        <h1 className="display border-b border-ink px-5 py-3 text-2xl whitespace-nowrap md:py-[min(1rem,2vh)] md:pl-[4vw] lg:text-3xl">{site.name}</h1>
+        <div className="px-5 pt-[min(1rem,2vh)] text-sm leading-relaxed md:col-span-2 md:w-[62%] md:pt-[min(2.5rem,4.5vh)] md:pr-0 md:pl-[4vw] md:text-[clamp(0.875rem,min(1.75vw,3vh),1.75rem)] md:leading-normal">
+          {site.intro.map((paragraph) => (
+            <p key={paragraph}>
+              <Typed speed={11}>{paragraph}</Typed>
+            </p>
+          ))}
         </div>
+        <p className="flex items-center gap-x-5 px-5 pt-[min(0.75rem,1.5vh)] text-xs md:col-start-2 md:row-start-1 md:border-b md:border-ink md:py-0 md:pr-[4vw] lg:text-sm">
+          <TextLink href={withBasePath(site.resume)}>Résumé</TextLink>
+          <TextLink href={site.github}>GitHub</TextLink>
+          <TextLink href={site.linkedin}>LinkedIn</TextLink>
+        </p>
       </header>
       <main id="content" className="flex min-h-0 flex-1 flex-col">
         <FolderStack items={items} />

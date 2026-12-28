@@ -111,7 +111,7 @@ body {
   .folder-stack {
     /* The folders share whatever height the header leaves (cqh is 1% of the
        stack's height), so the home page always fits the window. */
-    --tab: clamp(1.9rem, 14cqh, 3rem);
+    --tab: clamp(1.7rem, 12cqh, 2.5rem);
     --step: calc((100cqh - var(--tab)) / 4);
     --shoulder: 1.75rem;
     container-type: size;
@@ -225,7 +225,7 @@ body {
 
   @media (width >= 48rem) {
     .folder-stack {
-      --tab: clamp(2rem, 14cqh, 4.5rem);
+      --tab: clamp(1.8rem, 11.5cqh, 3.4rem);
       --shoulder: 5vw;
       --tab-w: 47%;
     }
@@ -722,11 +722,11 @@ body {
   .taped::before {
     content: "";
     position: absolute;
-    top: -14px;
+    top: 0;
     left: var(--tape-x, 50%);
-    width: 104px;
-    height: 28px;
-    translate: -50% 0;
+    width: min(104px, 65%);
+    aspect-ratio: 104 / 28;
+    translate: -50% -55%;
     rotate: var(--tape-r, -3deg);
     background: var(--tape);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
