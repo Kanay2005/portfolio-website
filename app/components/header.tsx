@@ -17,18 +17,24 @@ const nav = [
 
 export default function Header() {
   const words = site.name.split(" ");
+  // The site is a static export, so this is the month it was last built.
+  const printed = new Date().toLocaleDateString("en-AU", {
+    month: "short",
+    year: "numeric",
+    timeZone: "Australia/Sydney",
+  });
 
   return (
     <header>
       {/* The index strip, like the header of a printed sheet. */}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-ink/70 pb-3 font-mono text-xs tracking-wider uppercase">
         <span>{site.name} · Portfolio</span>
-        <span className="hidden text-muted sm:inline">Sheet 01 of 04 · Sydney, AU</span>
-        <span className="text-muted">Dec 2026</span>
+        <span className="hidden text-muted sm:inline">{nav.length} sheets · Sydney, AU</span>
+        <span className="text-muted">{printed}</span>
       </div>
-      <nav aria-label="Sections" className="mt-3 flex flex-wrap gap-x-6 gap-y-1 font-mono text-sm">
+      <nav aria-label="Sections" className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs sm:gap-x-6 sm:text-sm">
         {nav.map((item, i) => (
-          <a key={item.href} href={item.href} className="group">
+          <a key={item.href} href={item.href} className="group py-2 sm:py-1.5">
             <span className="text-red">0{i + 1}</span>{" "}
             <span className="underline-offset-4 group-hover:underline">{item.label}</span>
           </a>
@@ -80,30 +86,32 @@ export default function Header() {
               priority
               className="aspect-square w-full object-cover grayscale-[15%]"
             />
-            <figcaption className="absolute bottom-3 left-3 font-mono text-xs text-muted">
+            <figcaption className="absolute right-3 bottom-3 font-mono text-xs text-muted">
               K.G., Sydney
             </figcaption>
           </figure>
           <RoundStamp
             text="SOFTWARE ENGINEER · UNSW · SYDNEY ·"
-            className="absolute -bottom-8 -left-10 rotate-[-14deg] opacity-80"
+            className="absolute -bottom-14 -left-12 rotate-[-14deg] opacity-80"
           />
         </div>
       </div>
 
       {/* The headline facts as ticket stubs. */}
-      <ul className="mt-20 grid gap-4 sm:grid-cols-3">
+      <ul className="mt-20 grid gap-4 md:grid-cols-3">
         {site.facts.map((fact, i) => (
           <li
             key={fact.value}
-            className="drop ticket px-7 py-5 shadow-sm"
+            className="drop drop-shadow-[0_4px_8px_rgb(60_45_20/0.22)]"
             style={{ rotate: `${[-1.2, 0.8, -0.6][i]}deg` } as CSSProperties}
           >
-            <p className="font-mono text-[0.68rem] tracking-widest text-muted uppercase">No. 0{i + 1}</p>
-            <p className="mt-1 font-display text-4xl font-extrabold tracking-tight [font-variation-settings:'wdth'_75]">
-              {fact.value}
-            </p>
-            <p className="text-sm text-muted">{fact.label}</p>
+            <div className="ticket h-full px-7 py-5">
+              <p className="font-mono text-[0.68rem] tracking-widest text-muted uppercase">No. 0{i + 1}</p>
+              <p className="mt-1 font-display text-4xl font-extrabold tracking-tight whitespace-nowrap [font-variation-settings:'wdth'_75]">
+                {fact.value}
+              </p>
+              <p className="text-sm text-muted">{fact.label}</p>
+            </div>
           </li>
         ))}
       </ul>

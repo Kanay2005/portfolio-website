@@ -32,7 +32,7 @@ export function RoundStamp({ text, className = "" }: { text: string; className?:
       </defs>
       <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="2" />
       <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <text fill="currentColor" fontSize="10.5" letterSpacing="2.2" fontFamily="var(--font-geist-mono), monospace">
+      <text fill="currentColor" fontSize="10.5" letterSpacing="1.4" className="font-mono">
         <textPath href="#stamp-ring">{text}</textPath>
       </text>
       <path d="M48 60 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

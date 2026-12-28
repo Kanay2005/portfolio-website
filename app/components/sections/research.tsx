@@ -46,11 +46,9 @@ export default function Research() {
             </p>
           </div>
           {/* The paper's figure, clipped to the sheet. */}
-          <div className="relative">
+          <div className="sheet print border border-rule p-3" style={{ "--r": "2deg" } as CSSProperties}>
             <Paperclip className="absolute -top-9 right-10 z-10" />
-            <div className="sheet print border border-rule p-3" style={{ "--r": "2deg" } as CSSProperties}>
-              <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
-            </div>
+            <Figure src={paper.image} alt={paper.imageAlt} width={800} height={590} fit="contain" />
           </div>
         </article>
       ))}

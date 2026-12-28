@@ -63,7 +63,7 @@ export default function Projects() {
               />
             )}
             <div className="px-2 pt-5">
-              <p className="font-mono text-xs text-muted">Fig. 1 · {main.year}</p>
+              <p className="font-mono text-xs text-muted">{["Fig. 1", main.year].filter(Boolean).join(" · ")}</p>
               <h3 className="mt-1 text-2xl font-semibold tracking-tight">
                 <Title project={main} />
               </h3>
@@ -78,17 +78,23 @@ export default function Projects() {
         {others.map((project) => (
           <article
             key={project.title}
-            className="drop sheet index-card print py-6 pr-6 pl-14 lg:col-span-5 lg:mt-16"
+            className="drop sheet index-card print py-[1.85rem] pr-6 pl-14 lg:col-span-5 lg:mt-16"
             style={{ "--r": "1.4deg" } as CSSProperties}
           >
-            <p className="font-mono text-xs text-muted">{project.year}</p>
-            <h3 className="mt-1 text-2xl font-semibold tracking-tight">
+            {project.year && <p className="font-mono text-xs leading-[1.85rem] text-muted">{project.year}</p>}
+            <h3 className="text-2xl leading-[1.85rem] font-semibold tracking-tight">
               <Title project={project} />
             </h3>
             {project.stat && (
-              <p className="my-4 inline-block -rotate-3 border-[3px] border-red px-4 py-1 font-display text-6xl font-extrabold tracking-tight text-red opacity-90 [font-variation-settings:'wdth'_75]">
-                {project.stat.value}
-              </p>
+              <>
+                {/* Four ruled lines tall, so the text below stays on the rules. */}
+                <p className="flex h-[7.4rem] items-center">
+                  <span className="-rotate-3 border-[3px] border-red px-4 py-1 font-display text-6xl leading-none font-extrabold tracking-tight text-red opacity-90 [font-variation-settings:'wdth'_75]">
+                    {project.stat.value}
+                  </span>
+                </p>
+                <p className="font-mono text-sm leading-[1.85rem] text-red">{project.stat.label}</p>
+              </>
             )}
             <p className="leading-[1.85rem]">
               <Text project={project} />
@@ -106,7 +112,10 @@ export default function Projects() {
             className="drop sheet print flex flex-col p-6"
             style={{ "--r": `${[0.8, -1, 0.6][i % 3]}deg` } as CSSProperties}
           >
-            {project.year && <p className="font-mono text-xs text-muted">{project.year}</p>}
+            {/* Always present, so titles line up when a project has no year. */}
+            <p className="mb-1 font-mono text-xs text-muted">
+              {[`File ${i + 1}`, project.year].filter(Boolean).join(" · ")}
+            </p>
             <h4 className="text-lg font-semibold tracking-tight">
               <Title project={project} />
             </h4>

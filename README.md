@@ -33,9 +33,10 @@ Page content is data, not markup — everything lives in `app/data/`:
 | `experience.ts` | Work and study, a sentence or two each                    |
 | `projects.ts`   | Projects; `featured` ones show large, with an `image` below |
 
-Colours live as CSS variables in `app/globals.css` (`:root` for light, `.dark`
-for dark) and are exposed to Tailwind as `bg`, `text`, `muted`,
-`border` and `accent`.
+Colours live as CSS variables in `app/globals.css` (`:root`) and are
+exposed to Tailwind as `paper`, `sheet`, `ink`, `muted`, `rule`, `red` and
+`blue`. The paper pieces (`.sheet`, `.index-card`, `.ticket`, `.postage`,
+`.stamp`) are in the same file, in the `components` layer.
 
 Adding a project image: drop a WebP into `public/`, sized to about 1200px on its
 long edge — GitHub Pages serves these as-is, with no image optimizer in front.

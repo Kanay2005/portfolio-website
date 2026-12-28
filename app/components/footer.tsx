@@ -22,7 +22,7 @@ export default function Footer() {
         className="drop sheet print grid gap-8 p-7 sm:p-10 md:grid-cols-2"
         style={{ "--r": "0.6deg" } as CSSProperties}
       >
-        <div className="md:border-r md:border-dashed md:border-rule md:pr-10">
+        <div className="border-b border-dashed border-rule pb-8 md:border-r md:border-b-0 md:pr-10 md:pb-0">
           <p className="font-display text-3xl font-bold tracking-tight [font-variation-settings:'wdth'_80]">
             The quickest way to reach me is email.
           </p>
@@ -36,12 +36,14 @@ export default function Footer() {
           {/* Postage stamp: a tiny sphere, after the ray tracer. */}
           <div
             aria-hidden="true"
-            className="ticket absolute top-0 right-0 grid h-20 w-16 place-items-center border border-rule rotate-6"
+            className="absolute top-0 right-0 rotate-6 drop-shadow-[0_1px_2px_rgb(60_45_20/0.35)]"
           >
-            <span className="h-9 w-9 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#f2c66d_35%,#c23a22_75%,#5a1d12)]" />
+            <div className="postage grid h-20 w-16 place-items-center">
+              <span className="h-9 w-9 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#f2c66d_35%,var(--red)_75%,#5a1d12)]" />
+            </div>
           </div>
           <p className="font-mono text-xs tracking-widest text-muted uppercase">To</p>
-          <p className="mt-10 border-b border-rule pb-1">
+          <p className="mt-24 border-b border-rule pb-1">
             <TextLink href={`mailto:${site.email}`} className="text-xl font-semibold break-all sm:text-2xl">
               {site.email}
             </TextLink>
