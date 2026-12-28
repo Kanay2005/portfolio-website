@@ -3,7 +3,7 @@
 import { type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
 /**
- * A die-cut sticker. Its drawing plays, stop-motion style, while it or the
+ * A small paper label. Its drawing plays, stop-motion style, while it or the
  * folder or row around it is hovered (see `.sticker` in globals.css). Touch
  * screens have no hover, so there it plays for a moment when it scrolls into
  * view. With a mouse it can be picked up, and springs back when let go.
@@ -72,7 +72,7 @@ export default function Sticker({
     <span
       ref={ref}
       aria-hidden="true"
-      className={`sticker ${className}`}
+      className={`sticker label-paper ${className}`}
       data-live={live || undefined}
       data-held={offset ? true : undefined}
       style={{ "--tilt": `${tilt}deg`, translate: offset ? `${offset.x}px ${offset.y}px` : undefined } as CSSProperties}

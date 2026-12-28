@@ -5,12 +5,12 @@ import { type Project, projects } from "@/app/data/projects";
 import Figure from "../figure";
 import TextLink from "../link";
 import Sticker from "../sticker";
-import { Apple, Blocks, Receipt } from "../sticker-art";
+import { Blocks, Dial, Receipt } from "../sticker-art";
 
 const stickers: Record<string, ReactNode> = {
   "Tetris bot": <Blocks />,
   LedgerMind: <Receipt />,
-  "Calorie tracker": <Apple />,
+  "Calorie tracker": <Dial />,
 };
 
 /** The project text with its headline result in bold and marked with highlighter. */
@@ -37,7 +37,7 @@ function Details({ project, large }: { project: Project; large?: boolean }) {
       <p className="mt-3">
         <Text project={project} />
       </p>
-      <p className="mt-3 text-sm text-muted">{[project.year, ...(project.stack ?? [])].filter(Boolean).join(", ")}</p>
+      <p className="mt-4 font-mono text-xs leading-relaxed text-muted">{[project.year, ...(project.stack ?? [])].filter(Boolean).join(", ")}</p>
     </>
   );
 }
@@ -65,7 +65,7 @@ export default function Projects() {
               <p className="error-bar relative flex flex-col justify-center bg-(--folder) px-6 py-10 sm:px-10 sm:py-14">
                 <span className="error-fill" aria-hidden="true" />
                 <span className="display relative text-8xl sm:text-[10rem]">{project.stat.value}</span>
-                <span className="relative mt-3 text-lg">{project.stat.label}</span>
+                <span className="relative mt-3 font-mono text-sm">{project.stat.label}</span>
               </p>
             )}
             <div>
@@ -74,11 +74,11 @@ export default function Projects() {
           </li>
         ))}
       </ul>
-      <ul className="mt-14 grid gap-x-10 gap-y-10 border-t-2 border-ink pt-8 sm:mt-20 md:grid-cols-3">
+      <ul className="mt-14 grid gap-x-10 gap-y-10 rule pt-10 sm:mt-20 md:grid-cols-3">
         {rest.map((project, i) => (
           <li key={project.title} className="plays">
             {stickers[project.title] && (
-              <Sticker tilt={[-8, 5, 9][i % 3]} className="mb-4 w-22">
+              <Sticker tilt={[-2, 2, -3][i % 3]} className="mb-6 w-22">
                 {stickers[project.title]}
               </Sticker>
             )}

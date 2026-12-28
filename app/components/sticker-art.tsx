@@ -1,171 +1,160 @@
 import type { ReactNode } from "react";
 
-/** Sticker drawings, all made for this site. The `a-*` classes animate in globals.css. */
+/**
+ * Small technical drawings for the paper labels, one per piece of work, all
+ * made for this site. The `a-*` classes animate in globals.css.
+ */
 
 function Art({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 100 100" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 100 100" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       {children}
     </svg>
   );
 }
 
-/** ResMed: a breathing trace on a device screen. */
+/** ResMed: a breathing trace on graph paper. */
 export function Breath() {
   return (
     <Art>
       <clipPath id="breath-screen">
-        <rect x="14" y="28" width="72" height="44" rx="5" />
+        <rect x="8" y="20" width="84" height="60" />
       </clipPath>
-      <rect x="6" y="20" width="88" height="60" rx="12" fill="var(--ink)" />
+      <path d="M8 35H92M8 50H92M8 65H92M29 20V80M50 20V80M71 20V80" strokeWidth="0.6" opacity="0.45" />
+      <rect x="8" y="20" width="84" height="60" />
       <g clipPath="url(#breath-screen)">
-        <path className="a-breath" d="M4 50q11-32 22 0t22 0t22 0t22 0t22 0t22 0t22 0" stroke="var(--green)" strokeWidth="5" />
+        <path className="a-breath" d="M4 50q11-34 22 0t22 0t22 0t22 0t22 0t22 0t22 0" strokeWidth="3" />
       </g>
     </Art>
   );
 }
 
-/** UNSW: a mortarboard with a swinging tassel. */
-export function Cap() {
+/** Ray tracer: rays leaving the camera, bouncing off a sphere. */
+export function Rays() {
   return (
     <Art>
-      <path d="M26 50v20q24 15 48 0V50" fill="var(--blue)" />
-      <path d="M50 22 94 43 50 64 6 43Z" fill="var(--blue)" />
-      <g className="a-tassel">
-        <path d="M50 43 82 50V70" stroke="var(--marigold)" />
-        <path d="M82 70l-5 14h10Z" fill="var(--marigold)" stroke="var(--marigold)" />
+      <circle cx="68" cy="40" r="20" />
+      <path d="M48 40a20 7 0 0 0 40 0" strokeWidth="1" />
+      <path d="M8 84H92" />
+      <path d="M8 58V74L20 66Z" fill="var(--ink)" />
+      <g strokeDasharray="3 4">
+        <path className="a-frame" d="M20 66 52 28 30 10" />
+        <path className="a-frame" d="M20 66 49 46 26 30" />
+        <path className="a-frame" d="M20 66 56 56 44 84 62 96" />
+        <path className="a-frame" d="M20 66 60 84 88 62" />
       </g>
     </Art>
   );
 }
 
-/** Tutoring: a badge that runs through the four operations. */
-export function Maths() {
-  return (
-    <Art>
-      <path
-        d="M50 5 60 15 74 11 78 25 92 30 87 44 95 55 85 65 85 80 70 82 61 94 49 86 35 92 28 79 14 75 17 60 6 49 16 39 16 24 31 23 38 10Z"
-        fill="var(--coral)"
-        strokeWidth="3"
-      />
-      <g strokeWidth="8">
-        <path className="a-frame" d="M50 33V67M33 50H67" />
-        <path className="a-frame" d="M33 50H67" />
-        <path className="a-frame" d="M38 38 62 62M62 38 38 62" />
-        <path className="a-frame" d="M33 50H67M50 34v.1M50 66v.1" />
-      </g>
-    </Art>
-  );
-}
-
-/** Rust: a crab that walks sideways. */
-export function Crab() {
-  return (
-    <Art>
-      <g className="a-crab">
-        <path className="a-legs" d="M26 68 14 80M36 74 28 88M74 68 86 80M64 74 72 88" />
-        <g className="a-claw">
-          <path d="M24 54Q10 48 12 34" />
-          <path d="M12 36Q0 24 12 12L15 23 25 17Q28 32 12 36Z" fill="var(--coral)" />
-        </g>
-        <g className="a-claw a-claw-right">
-          <path d="M76 54Q90 48 88 34" />
-          <path d="M88 36Q100 24 88 12L85 23 75 17Q72 32 88 36Z" fill="var(--coral)" />
-        </g>
-        <path d="M40 46V34M60 46V34" />
-        <ellipse cx="50" cy="60" rx="30" ry="19" fill="var(--coral)" />
-        <circle cx="40" cy="31" r="6" fill="#fff" />
-        <circle cx="60" cy="31" r="6" fill="#fff" />
-        <path d="M41 31v.1M61 31v.1M42 63q8 7 16 0" />
-      </g>
-    </Art>
-  );
-}
-
-/** Tetris bot: a T piece, turning. */
+/** Tetris bot: a T piece turning on its grid. */
 export function Blocks() {
   return (
     <Art>
-      <g className="a-turn" fill="var(--lilac)">
-        <path d="M12 37h25v25H12ZM37 37h25v25H37ZM62 37h25v25H62ZM37 62h25v25H37Z" />
+      <path d="M12 12H88V88H12ZM12 37H88M12 62H88M37 12V88M62 12V88" strokeWidth="0.6" opacity="0.45" />
+      <g className="a-turn">
+        <path d="M12 37h25v25H12ZM37 37h25v25H37ZM62 37h25v25H62ZM37 62h25v25H37Z" fill="var(--ink)" stroke="var(--sheet)" />
       </g>
     </Art>
   );
 }
 
-/** LedgerMind: a receipt printing. */
+/** LedgerMind: a receipt feeding out of a slot. */
 export function Receipt() {
   return (
     <Art>
       <clipPath id="receipt-slot">
-        <rect x="0" y="26" width="100" height="74" />
+        <rect x="0" y="21" width="100" height="79" />
       </clipPath>
       <g clipPath="url(#receipt-slot)">
         <g className="a-print">
-          <path d="M26 10H74V92l-8-6-8 6-8-6-8 6-8-6-8 6Z" fill="#fff" />
-          <path d="M36 40H64M36 52H56M36 64H64" strokeWidth="3" />
-          <path d="M54 75H64" stroke="var(--red)" />
+          <path d="M26 8V92l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4V8" />
+          <path d="M36 36H64M36 46H56M36 56H64M36 66H50" strokeWidth="1.4" />
+          <path d="M52 77H64" strokeWidth="4" />
         </g>
       </g>
-      <rect x="10" y="10" width="80" height="20" rx="6" fill="var(--green)" />
-      <path d="M22 20H62" />
+      <path d="M12 20H88" strokeWidth="5" />
     </Art>
   );
 }
 
-/** Calorie tracker: an apple, eaten down to the core. */
-export function Apple() {
+/** Calorie tracker: a dial counting up. */
+export function Dial() {
   return (
     <Art>
-      <mask id="apple-bites" stroke="none">
-        <rect width="100" height="100" fill="#fff" />
-        <g fill="#000">
-          <circle className="a-bite" cx="92" cy="58" r="21" />
-          <circle className="a-bite" cx="8" cy="58" r="21" />
-          <g className="a-bite">
-            <circle cx="80" cy="60" r="20" />
-            <circle cx="20" cy="60" r="20" />
-          </g>
-        </g>
-      </mask>
-      <path d="M50 30Q50 16 60 8" />
-      <path d="M54 20Q68 8 80 16 70 28 54 20Z" fill="var(--green)" />
-      <path
-        mask="url(#apple-bites)"
-        d="M50 32C36 22 14 28 14 54 14 78 32 94 42 94 47 94 48 91 50 91 52 91 53 94 58 94 68 94 86 78 86 54 86 28 64 22 50 32Z"
-        fill="var(--coral)"
+      <circle cx="50" cy="50" r="38" strokeWidth="0.8" />
+      <circle cx="50" cy="50" r="30" strokeWidth="9" strokeDasharray="1.500 6.354" strokeLinecap="butt" opacity="0.35" />
+      <circle
+        className="a-dial"
+        cx="50"
+        cy="50"
+        r="30"
+        pathLength="24"
+        strokeWidth="9"
+        strokeDasharray="16 24"
+        strokeLinecap="butt"
+        transform="rotate(-90 50 50)"
       />
+      <circle cx="50" cy="50" r="3" fill="var(--ink)" />
     </Art>
   );
 }
 
-/** The satire paper: an unreliable narrator, whose nose gives him away. */
-export function Narrator() {
+/** The satire paper: a page of text being marked up. */
+export function Page() {
   return (
     <Art>
-      <circle cx="42" cy="54" r="34" fill="var(--marigold)" />
-      <path d="M14 30H70M24 30V8H60V30Z" fill="var(--ink)" />
-      <circle cx="33" cy="47" r="7" fill="#fff" strokeWidth="3" />
-      <circle cx="55" cy="47" r="7" fill="#fff" strokeWidth="3" />
-      <g className="a-look" strokeWidth="6">
-        <path d="M31 47v.1M53 47v.1" />
+      <path d="M22 8H66L80 22V92H22ZM66 8V22H80" />
+      <path d="M32 34H70M32 44H70M32 54H62M32 64H70M32 74H54" strokeWidth="1.4" />
+      <g stroke="var(--marigold)" strokeWidth="7" opacity="0.8" strokeLinecap="butt">
+        <path className="a-frame" d="M32 44H70" />
+        <path className="a-frame" d="M32 54H62" />
+        <path className="a-frame" d="M32 64H70" />
+        <path className="a-frame" d="M32 34H70" />
       </g>
-      <path d="M30 73Q42 80 54 70" />
-      <path className="a-nose" d="M46 55H60a4.500 4.500 0 0 1 0 9H46" fill="var(--coral)" strokeWidth="3" />
     </Art>
   );
 }
 
-/** Contact: a letter popping out of its envelope. */
-export function Envelope() {
+/** Tutoring: a tangent sliding along a parabola. */
+export function Tangent() {
   return (
     <Art>
-      <path d="M8 46 50 16 92 46V90H8Z" fill="var(--blue)" />
-      <g className="a-letter">
-        <path d="M20 40H80V86H20Z" fill="#fff" />
-        <path d="M30 51H62M30 61H70" strokeWidth="3" />
+      <path d="M12 82H90M50 90V10" strokeWidth="0.8" />
+      <path d="M20 12Q50 152 80 12" />
+      <g strokeWidth="1.600">
+        <path className="a-frame" d="M58 88 88 14" />
+        <path className="a-frame" d="M44 88 84 52" />
+        <path className="a-frame" d="M20 82H80" />
+        <path className="a-frame" d="M16 52 56 88" />
       </g>
-      <path d="M8 46 50 72 92 46V90H8Z" fill="var(--lilac)" />
+    </Art>
+  );
+}
+
+/** UNSW: a rosette seal, turning. */
+export function Seal() {
+  return (
+    <Art>
+      <g className="a-spin">
+        <circle cx="50" cy="50" r="38" strokeWidth="6" strokeDasharray="3 4.959" strokeLinecap="butt" />
+      </g>
+      <circle cx="50" cy="50" r="30" />
+      <path d="M50 34 74 45 50 56 26 45ZM36 50V62q14 8 28 0V50M74 45V60" />
+    </Art>
+  );
+}
+
+/** Contact: a postmark. */
+export function Postmark() {
+  return (
+    <Art>
+      <g className="a-spin">
+        <circle cx="50" cy="50" r="40" />
+        <circle cx="50" cy="50" r="33" strokeWidth="4" strokeDasharray="2 4.912" strokeLinecap="butt" />
+      </g>
+      <circle cx="50" cy="50" r="25" />
+      <path d="M34 41H66V60H34ZM34 41 50 53 66 41" />
     </Art>
   );
 }

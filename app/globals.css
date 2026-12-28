@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-/* Card-stock folders on a pale desk, white paper inside. */
+/* Muted card-stock folders on a pale desk, off-white paper inside. */
 :root {
-  --desk: #eff0ee;
-  --sheet: #ffffff;
-  --ink: #16181d;
-  --muted: #5a5e66;
-  --rule: #c9ccd1;
+  --desk: #f2f2ef;
+  --sheet: #fdfdfa;
+  --ink: #17181a;
+  --muted: #5f6165;
+  --rule: #cfd0cc;
   --red: #a8321c;
   --blue: #2546b8;
-  --green: #7cc6a0;
-  --marigold: #f6c445;
-  --lilac: #c4b7f4;
-  --coral: #ff9478;
-  --tape: rgb(240 226 160 / 0.85);
+  --green: #a5c4b2;
+  --marigold: #ecdc9c;
+  --lilac: #c3cbe2;
+  --coral: #e2a58d;
+  --tape: rgb(222 220 208 / 0.88);
+  /* How long page entrances wait for the loader. */
+  --load: 700ms;
   color-scheme: light;
 }
 
@@ -37,6 +39,10 @@ body {
   background-color: var(--desk);
 }
 
+:root[data-loaded] {
+  --load: 0ms;
+}
+
 ::selection {
   background-color: color-mix(in srgb, var(--blue) 25%, transparent);
 }
@@ -49,11 +55,10 @@ body {
 /* In the components layer so Tailwind utilities can still override them. */
 @layer components {
   .display {
-    font-family: var(--font-bricolage), var(--font-geist-sans), sans-serif;
-    font-weight: 800;
-    font-variation-settings: "wdth" 75;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
+    font-family: var(--font-geist-mono), monospace;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
   }
 
   /* A folder tab. The two pseudo-elements are the curved shoulders, --s wide,
@@ -138,12 +143,12 @@ body {
     /* Above the tab's shoulders, which it can reach on very narrow phones. */
     position: relative;
     z-index: 1;
-    font-family: var(--font-bricolage), var(--font-geist-sans), sans-serif;
-    font-size: clamp(1.6rem, 7.8vw, 1.9rem);
-    font-weight: 800;
-    font-variation-settings: "wdth" 75;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: clamp(0.95rem, 4.6vw, 1.15rem);
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
   }
 
   .folder-front {
@@ -166,8 +171,9 @@ body {
 
   .folder-summary {
     display: block;
-    font-size: 0.95rem;
-    line-height: 1.35;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
 
   /* Things poking out from behind the front of a folder. */
@@ -175,14 +181,14 @@ body {
     position: absolute;
     bottom: calc(100% - var(--tab) - 1.5rem);
     right: 6%;
-    rotate: 4deg;
+    rotate: 2.5deg;
     transition: translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .folder:nth-child(n + 3) .folder-item {
     right: auto;
     left: 5%;
-    rotate: -4deg;
+    rotate: -2deg;
   }
 
   @media (width >= 48rem) {
@@ -199,7 +205,7 @@ body {
     }
 
     .folder-label {
-      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      font-size: clamp(1.25rem, 2.5vw, 2.4rem);
     }
 
     .folder-front {
@@ -209,7 +215,7 @@ body {
     .folder-summary {
       width: calc(var(--tab-w) - 2 * var(--shoulder));
       margin-left: calc(2% + var(--i) * var(--shift) + var(--shoulder));
-      font-size: 1rem;
+      font-size: 0.8rem;
       text-align: center;
     }
 
@@ -242,7 +248,7 @@ body {
     }
 
     .folder:hover .folder-item {
-      translate: 0 -1.2rem;
+      translate: 0 -0.9rem;
     }
 
     .folder:hover .taped {
@@ -267,8 +273,10 @@ body {
     display: grid;
     place-items: center;
     height: 2.4rem;
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     transition: height 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
@@ -283,19 +291,18 @@ body {
   .nav-tab[aria-current] {
     z-index: 1;
     height: 3rem;
-    font-weight: 700;
   }
 
   @media (width >= 40rem) {
     .nav-tab {
       --s: 1.4rem;
       flex: 0 1 8.5rem;
-      font-size: 1rem;
+      font-size: 0.875rem;
     }
 
     .nav-tab[aria-current] {
       height: 3.4rem;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
   }
 
@@ -331,13 +338,9 @@ body {
 
   a:hover > .brush::after,
   a:hover > * > .brush::after,
-  a:focus-visible .brush::after,
-  .brush-shown::after {
+  a:hover > * > * > .brush::after,
+  a:focus-visible .brush::after {
     clip-path: inset(0);
-  }
-
-  a:hover > .brush-shown::after {
-    animation: paint 320ms steps(7);
   }
 
   /* Highlighter pen, swept across from the left. */
@@ -359,62 +362,46 @@ body {
     background-size: 100% 82%;
   }
 
-  /* Letters stretch under the pointer. */
-  .letter {
-    display: inline-block;
-    transition: font-variation-settings 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* A small printed label. */
+  .label-paper {
+    display: block;
+    padding: 0.4rem;
+    background: var(--sheet);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
   }
 
-  @media (hover: hover) {
-    .letter:hover {
-      font-variation-settings: "wdth" 100;
-      transition-duration: 80ms;
-    }
-
-    .letter:hover + .letter,
-    .letter:has(+ .letter:hover) {
-      font-variation-settings: "wdth" 87;
-      transition-duration: 80ms;
-    }
+  .label-paper svg {
+    display: block;
+    width: 100%;
   }
 
-  /* Stickers: a white die-cut edge, and drawings that only run while --play
-     says so. Pausing holds the frame they stopped on. */
+  /* Labels hold still until --play says otherwise. Pausing keeps the frame
+     they stopped on. */
   .sticker {
     --play: paused;
     position: absolute;
     z-index: 1;
-    display: block;
     cursor: grab;
     pointer-events: auto;
     user-select: none;
     rotate: var(--tilt);
-    filter: drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff)
-      drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
     transition:
-      translate 550ms cubic-bezier(0.3, 1.7, 0.5, 1),
-      scale 250ms cubic-bezier(0.3, 1.7, 0.5, 1),
-      rotate 250ms cubic-bezier(0.3, 1.7, 0.5, 1);
+      translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      rotate 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 250ms;
   }
 
   li > .sticker:first-child {
     position: relative;
   }
 
-  .sticker svg {
-    display: block;
-    width: 100%;
-    overflow: visible;
-  }
-
   .sticker:hover {
-    scale: 1.12;
-    rotate: calc(var(--tilt) * -0.6);
+    rotate: 0deg;
   }
 
   .sticker[data-held] {
     cursor: grabbing;
-    scale: 1.2;
+    box-shadow: 0 8px 16px -4px rgb(0 0 0 / 0.35);
     transition-duration: 0ms, 250ms, 250ms;
   }
 
@@ -439,14 +426,9 @@ body {
     animation-timing-function: steps(18);
   }
 
-  .sticker .a-tassel {
-    animation-name: tassel;
-    transform-origin: 50px 43px;
-  }
-
   .sticker .a-frame {
     animation-name: frame;
-    animation-duration: 1.4s;
+    animation-duration: 1.6s;
     opacity: 0;
   }
 
@@ -455,36 +437,15 @@ body {
   }
 
   .sticker .a-frame:nth-child(2) {
-    animation-delay: -1.05s;
+    animation-delay: -1.2s;
   }
 
   .sticker .a-frame:nth-child(3) {
-    animation-delay: -0.7s;
+    animation-delay: -0.8s;
   }
 
   .sticker .a-frame:nth-child(4) {
-    animation-delay: -0.35s;
-  }
-
-  .sticker .a-crab {
-    animation-name: scuttle;
-  }
-
-  .sticker .a-legs {
-    animation-name: legs;
-    animation-duration: 0.25s;
-    transform-origin: 50px 74px;
-  }
-
-  .sticker .a-claw {
-    animation-name: claw;
-    animation-duration: 0.5s;
-    transform-origin: 24px 54px;
-  }
-
-  .sticker .a-claw-right {
-    animation-name: claw-right;
-    transform-origin: 76px 54px;
+    animation-delay: -0.4s;
   }
 
   .sticker .a-turn {
@@ -498,34 +459,19 @@ body {
     animation-duration: 2s;
   }
 
-  .sticker .a-bite {
-    animation-name: bite-1;
-    animation-duration: 2s;
-    opacity: 0;
+  .sticker .a-dial {
+    animation-name: dial;
+    animation-duration: 2.4s;
+    animation-timing-function: steps(24);
+    /* Rests two thirds full. */
+    animation-delay: -1.6s;
   }
 
-  .sticker .a-bite:nth-child(2) {
-    animation-name: bite-2;
-  }
-
-  .sticker .a-bite:nth-child(3) {
-    animation-name: bite-3;
-  }
-
-  .sticker .a-look {
-    animation-name: look;
-    animation-duration: 1.6s;
-  }
-
-  .sticker .a-nose {
-    animation-name: nose;
-    animation-duration: 1.6s;
-    transform-origin: 46px 60px;
-  }
-
-  .sticker .a-letter {
-    animation-name: letter;
-    animation-duration: 1.4s;
+  .sticker .a-spin {
+    animation-name: spin;
+    animation-duration: 6s;
+    animation-timing-function: steps(48);
+    transform-origin: 50px 50px;
   }
 
   /* The render starts over from noise, in passes. */
@@ -575,29 +521,217 @@ body {
     transform-origin: 0 0;
   }
 
-  /* Two holes punched through the sheet, showing the card behind. */
-  .punched {
-    background-image:
-      radial-gradient(circle at calc(50% - 3rem) 1.4rem, var(--folder) 0.42rem, transparent calc(0.42rem + 0.6px)),
-      radial-gradient(circle at calc(50% + 3rem) 1.4rem, var(--folder) 0.42rem, transparent calc(0.42rem + 0.6px));
-  }
-
   /* On arrival the folders slide up in turn, then things pop out of them and
      the stickers are slapped on. */
   .folder {
-    animation: folder-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 70ms) backwards;
+    animation: folder-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--load) + var(--i) * 70ms) backwards;
   }
 
   .folder-item {
-    animation: peek 420ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(480ms + var(--i) * 70ms) backwards;
+    animation: peek 420ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--load) + 420ms + var(--i) * 70ms) backwards;
+  }
+
+  /* Coming back, the whole stack rises as one in the page transition. */
+  :root[data-loaded] .folder {
+    animation: none;
   }
 
   .folder .sticker {
-    animation: slap 240ms steps(4) calc(700ms + var(--i) * 90ms) backwards;
+    animation: slap 180ms steps(3) calc(var(--load) + 620ms + var(--i) * 90ms) backwards;
   }
 
-  .page-in {
-    animation: page-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* Type that writes itself: each letter waits its turn, and shows as a solid
+     cursor block just before it lands. */
+  .typed-letter {
+    --at: calc(var(--load) + var(--n) * var(--speed));
+    animation:
+      typed-show 1ms var(--at) backwards,
+      typed-cursor max(var(--speed), 17ms) step-end var(--at);
+  }
+
+  /* Page titles get a brush stroke once they've been typed. */
+  .title-brush {
+    position: relative;
+    display: inline-block;
+  }
+
+  .title-brush::after {
+    content: "";
+    position: absolute;
+    top: 104%;
+    right: -0.1em;
+    left: -0.05em;
+    height: 0.16em;
+    background: var(--ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 70 6 110 4S180 3 197 6L190 8 199 10C170 10 150 13 120 13L128 15C90 15 50 17 14 18L20 14 4 14 9 11Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 70 6 110 4S180 3 197 6L190 8 199 10C170 10 150 13 120 13L128 15C90 15 50 17 14 18L20 14 4 14 9 11Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    animation: paint 420ms steps(9) calc(var(--load) + var(--letters) * 45ms + 160ms) backwards;
+  }
+
+  /* A hairline across the top that draws itself. */
+  .rule {
+    position: relative;
+  }
+
+  .rule::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--ink);
+    transform-origin: 0 0;
+  }
+
+  /* Lines and highlights wait to be seen (see loader.tsx). Without scripts, or
+     with reduced motion, they are simply there. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .rule::before {
+      transition: transform 700ms steps(24) calc(var(--load) + 150ms);
+    }
+
+    .rule:not([data-seen])::before {
+      transform: scaleX(0);
+    }
+
+    .marker-in {
+      transition: background-size 600ms steps(14) calc(var(--load) + 450ms);
+    }
+
+    .marker-in:not([data-seen]) {
+      background-size: 0 82%;
+    }
+  }
+
+  /* A box drawn round a word by hand. */
+  .hand-box {
+    position: absolute;
+    inset: -0.1em auto auto -0.2em;
+    width: calc(100% + 0.3em);
+    height: calc(100% + 0.25em);
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    animation: hand-draw 700ms steps(14) calc(var(--load) + 900ms) backwards;
+  }
+
+  /* Faint construction lines down the page. */
+  .guides {
+    background:
+      linear-gradient(var(--rule), var(--rule)) 0 0 / 1px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) 100% 0 / 1px 100% no-repeat;
+  }
+
+  @media (width < 74rem) {
+    .guides {
+      background: none;
+    }
+  }
+
+  .folder-sheet {
+    border-top: 0.6rem solid var(--folder);
+    view-transition-name: sheet;
+  }
+
+  .folder-bar {
+    view-transition-name: bar;
+  }
+
+  .folder-stack {
+    view-transition-name: stack;
+  }
+
+  /* The bottom corner of a print lifts. The clip leaves room around the other
+     edges for the shadow and paperclip. */
+  .peel {
+    --c: 0px;
+    clip-path: polygon(
+      -50% -50%,
+      150% -50%,
+      150% calc(100% - var(--c)),
+      100% calc(100% - var(--c)),
+      calc(100% - var(--c)) 100%,
+      calc(100% - var(--c)) 150%,
+      -50% 150%
+    );
+    transition: --c 300ms steps(6);
+  }
+
+  .peel::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--c);
+    height: var(--c);
+    background: linear-gradient(135deg, #fff 10%, #c9cac6 48%, transparent 50%);
+  }
+
+  @media (hover: hover) {
+    .folder:hover .peel,
+    .peel:hover {
+      --c: 1.75rem;
+    }
+
+    /* A camera flash, then the photo in colour. */
+    .folder:hover .flash img {
+      filter: none;
+      animation: flash 420ms steps(4);
+    }
+
+    /* Progress along the top of the render while it redraws. */
+    :is(.folder, .plays):hover .rerender::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--marigold);
+      transform-origin: 0 0;
+      animation: progress 1.1s steps(16) both;
+    }
+  }
+
+  /* The labels that flick past on a full load. */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    background: var(--desk);
+    pointer-events: none;
+    animation: loader-out 160ms 640ms both;
+  }
+
+  .loader .label-paper {
+    grid-area: 1 / 1;
+    width: 7.5rem;
+    animation: slap 100ms steps(2) backwards;
+  }
+
+  .loader .label-paper:nth-child(1) {
+    rotate: -5deg;
+  }
+
+  .loader .label-paper:nth-child(2) {
+    rotate: 4deg;
+    animation-delay: 140ms;
+  }
+
+  .loader .label-paper:nth-child(3) {
+    rotate: -2deg;
+    animation-delay: 280ms;
+  }
+
+  .loader .label-paper:nth-child(4) {
+    rotate: 6deg;
+    animation-delay: 420ms;
+  }
+
+  /* The frames in the loader just show their first drawing. */
+  .loader .a-frame:not(:first-child) {
+    opacity: 0;
   }
 
   /* A strip of masking tape across the top edge. Turn it with --tape-r and
@@ -645,13 +779,6 @@ body {
      everywhere else the image is simply sharp. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .marker-in {
-        animation: mark steps(10) both;
-        animation-duration: 1ms;
-        animation-timeline: view();
-        animation-range: entry 100% cover 38%;
-      }
-
       /* Ray tracer: blur and grain drop away in four passes as it scrolls in. */
       .render-in {
         view-timeline-name: --render;
@@ -671,12 +798,6 @@ body {
         animation-range: entry 0% entry 100%;
       }
     }
-  }
-}
-
-@keyframes mark {
-  from {
-    background-size: 0 82%;
   }
 }
 
@@ -701,7 +822,7 @@ body {
 @keyframes slap {
   from {
     opacity: 0;
-    scale: 1.7;
+    scale: 1.25;
   }
 }
 
@@ -712,13 +833,13 @@ body {
     transform: none;
   }
   25% {
-    transform: rotate(4deg);
+    transform: rotate(2deg);
   }
   55% {
-    transform: rotate(-3deg);
+    transform: rotate(-1.5deg);
   }
   80% {
-    transform: rotate(1.5deg);
+    transform: rotate(0.7deg);
   }
 }
 
@@ -745,21 +866,6 @@ body {
   }
 }
 
-@keyframes tassel {
-  0% {
-    transform: none;
-  }
-  25% {
-    transform: rotate(-5deg);
-  }
-  50% {
-    transform: rotate(2deg);
-  }
-  75% {
-    transform: rotate(6deg);
-  }
-}
-
 @keyframes frame {
   0% {
     opacity: 1;
@@ -767,45 +873,6 @@ body {
   25%,
   100% {
     opacity: 0;
-  }
-}
-
-@keyframes scuttle {
-  0%,
-  50% {
-    transform: none;
-  }
-  12%,
-  38% {
-    transform: translate(5px, -2px);
-  }
-  25% {
-    transform: translateX(10px);
-  }
-  62%,
-  88% {
-    transform: translate(-5px, -2px);
-  }
-  75% {
-    transform: translateX(-10px);
-  }
-}
-
-@keyframes legs {
-  50% {
-    transform: scaleX(0.88);
-  }
-}
-
-@keyframes claw {
-  50% {
-    transform: rotate(-12deg);
-  }
-}
-
-@keyframes claw-right {
-  50% {
-    transform: rotate(12deg);
   }
 }
 
@@ -846,70 +913,129 @@ body {
   }
 }
 
-@keyframes bite-1 {
-  15%,
-  90% {
-    opacity: 1;
-  }
-}
-
-@keyframes bite-2 {
-  35%,
-  90% {
-    opacity: 1;
-  }
-}
-
-@keyframes bite-3 {
-  55%,
-  90% {
-    opacity: 1;
-  }
-}
-
-@keyframes look {
-  20% {
-    transform: translateX(4px);
-  }
-  75% {
-    transform: none;
-  }
-}
-
-@keyframes nose {
-  30% {
-    transform: scaleX(1.4);
-  }
-  42% {
-    transform: scaleX(1.8);
-  }
-  54% {
-    transform: scaleX(2.3);
-  }
-  90% {
-    transform: none;
-  }
-}
-
-@keyframes letter {
-  15% {
-    transform: translateY(-8px);
-  }
-  30% {
-    transform: translateY(-18px);
-  }
-  45% {
-    transform: translateY(-26px);
-  }
-  85% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes page-in {
+@keyframes dial {
   from {
-    transform: translateY(3rem);
+    stroke-dasharray: 0 24;
   }
+  to {
+    stroke-dasharray: 24 24;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes typed-show {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes typed-cursor {
+  from {
+    color: transparent;
+    background: var(--ink);
+  }
+}
+
+@keyframes hand-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes flash {
+  from {
+    filter: brightness(3);
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Page transitions. Opening a folder: the stack drops away, the page rises with
+   its tab bar, and the folder names (tab-*) fly up into the bar by themselves.
+   Between tabs the bar stays put and the new sheet slides over the old. */
+@property --c {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+::view-transition-group(sheet) {
+  animation: none;
+}
+
+/* The folder names fly over everything, as one solid copy each. */
+::view-transition-group(tab-work),
+::view-transition-group(tab-projects),
+::view-transition-group(tab-research),
+::view-transition-group(tab-contact) {
+  z-index: 1;
+}
+
+::view-transition-old(tab-work),
+::view-transition-old(tab-projects),
+::view-transition-old(tab-research),
+::view-transition-old(tab-contact) {
+  display: none;
+}
+
+::view-transition-new(tab-work),
+::view-transition-new(tab-projects),
+::view-transition-new(tab-research),
+::view-transition-new(tab-contact) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation-duration: 160ms;
+}
+
+::view-transition-new(sheet),
+::view-transition-new(bar):only-child,
+::view-transition-new(stack) {
+  animation: sheet-up 480ms cubic-bezier(0.3, 0.7, 0.1, 1) both;
+}
+
+::view-transition-old(sheet) {
+  animation: none;
+}
+
+::view-transition-old(sheet):only-child,
+::view-transition-old(bar):only-child,
+::view-transition-old(stack) {
+  animation: sheet-down 360ms cubic-bezier(0.6, 0, 0.8, 0.4) both;
 }
 
 /* Stepped rather than smooth, so it reads as render passes. */
@@ -964,6 +1090,10 @@ body {
 
   .sticker * {
     animation: none !important;
+  }
+
+  .loader {
+    display: none;
   }
 
   *,

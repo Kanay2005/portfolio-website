@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
+import Loader from "./components/loader";
 import { site } from "./data/site";
 import "./globals.css";
 
@@ -9,10 +10,9 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  axes: ["wdth"],
 });
 
 const title = `${site.name} | Software Engineer`;
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${bricolage.variable} font-sans text-[17px] leading-relaxed antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans text-[17px] leading-relaxed antialiased`}
       >
         <a
           href="#content"
@@ -59,6 +59,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <Loader />
       </body>
     </html>
   );

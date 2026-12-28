@@ -3,11 +3,11 @@ import { Fragment } from "react";
 import AssetImage from "./components/asset-image";
 import FolderStack from "./components/folder-stack";
 import TextLink from "./components/link";
-import Name from "./components/name";
 import { Paperclip, Postage } from "./components/marks";
 import Sticker from "./components/sticker";
-import { Blocks, Breath, Crab, Envelope, Maths, Narrator } from "./components/sticker-art";
+import { Blocks, Breath, Page, Postmark, Rays, Tangent } from "./components/sticker-art";
 import SydneyClock from "./components/sydney-clock";
+import Typed from "./components/typed";
 import { projects } from "./data/projects";
 import { papers } from "./data/research";
 import { site } from "./data/site";
@@ -18,47 +18,47 @@ export default function Home() {
 
   // What pokes out of each folder, in the order of data/folders.ts.
   const items = [
-    <span key="photo" className="print-card taped w-28 md:w-[clamp(8rem,15vw,13rem)]">
-      <AssetImage src={site.profileImage} alt="" width={320} height={320} priority className="aspect-square w-full object-cover" />
+    <span key="photo" className="print-card peel flash taped w-28 md:w-[clamp(8rem,15vw,13rem)]">
+      <AssetImage src={site.profileImage} alt="" width={320} height={320} priority className="aspect-square w-full object-cover grayscale" />
     </span>,
     render && (
-      <span key="render" className="print-card w-24 md:w-[clamp(8rem,14vw,12rem)]">
+      <span key="render" className="print-card peel w-24 md:w-[clamp(8rem,14vw,12rem)]">
         <span className="rerender relative block overflow-hidden">
           <AssetImage src={render} alt="" width={1200} height={675} className="aspect-video w-full object-cover" />
           <span className="render-noise" />
         </span>
       </span>
     ),
-    <span key="figure" className="print-card w-20 md:w-[clamp(7rem,11vw,9.5rem)]">
+    <span key="figure" className="print-card peel w-20 md:w-[clamp(7rem,11vw,9.5rem)]">
       <Paperclip className="absolute -top-3 right-3 z-10 h-10! w-4! md:h-16! md:w-6!" />
       <AssetImage src={papers[0].image} alt="" width={800} height={590} className="aspect-[4/3] w-full object-contain" />
     </span>,
     <Postage key="postage" className="max-md:origin-bottom-left max-md:scale-75" />,
   ];
 
-  // Stickers on the front of each folder, about what's inside.
+  // Labels on the front of each folder, about what's inside.
   const stickers = [
     <Fragment key="work">
-      <Sticker tilt={-8} className="right-[4%] top-1 w-11 md:right-auto md:left-[52%] md:top-3 md:w-15 lg:w-22">
+      <Sticker tilt={-3} className="right-[4%] top-2 w-10 md:right-auto md:left-[53%] md:top-4 md:w-14 lg:w-19">
         <Breath />
       </Sticker>
-      <Sticker tilt={10} className="left-[62%] top-5 w-14 lg:w-18 max-md:hidden">
-        <Maths />
+      <Sticker tilt={2} className="left-[62%] top-4 w-14 max-md:hidden lg:w-19">
+        <Tangent />
       </Sticker>
     </Fragment>,
     <Fragment key="projects">
-      <Sticker tilt={12} className="left-[77%] top-4 w-15 lg:w-20 max-md:hidden">
+      <Sticker tilt={2} className="left-[78%] top-4 w-14 max-md:hidden lg:w-19">
+        <Rays />
+      </Sticker>
+      <Sticker tilt={-3} className="left-[87%] top-4 w-14 max-md:hidden lg:w-19">
         <Blocks />
       </Sticker>
-      <Sticker tilt={-6} className="left-[87%] top-4 w-17 lg:w-22 max-md:hidden">
-        <Crab />
-      </Sticker>
     </Fragment>,
-    <Sticker key="research" tilt={-7} className="right-[6%] top-1 w-11 md:right-auto md:left-[13%] md:top-2 md:w-24">
-      <Narrator />
+    <Sticker key="research" tilt={-2} className="right-[6%] top-2 w-10 md:right-auto md:left-[13%] md:top-4 md:w-14 lg:w-19">
+      <Page />
     </Sticker>,
-    <Sticker key="contact" tilt={7} className="right-[8%] top-6 w-20 md:right-auto md:left-[54%] md:top-3 md:w-24">
-      <Envelope />
+    <Sticker key="contact" tilt={3} className="right-[6%] top-8 w-16 md:right-auto md:left-[56%] md:top-4 lg:w-19">
+      <Postmark />
     </Sticker>,
   ];
 
@@ -66,19 +66,20 @@ export default function Home() {
     <div className="flex min-h-dvh flex-col overflow-clip">
       <header className="mx-auto w-full max-w-[90rem] px-5 pt-6 pb-16 sm:px-[4vw] sm:pt-8 sm:pb-10">
         <div className="flex items-start justify-between gap-6">
-          <Name className="text-[clamp(4.5rem,11vw,9.5rem)]">{site.name}</Name>
-          <p className="hidden pt-2 text-right font-semibold md:block">
-            Sydney
-            <br />
+          <h1 className="display text-[clamp(2.5rem,7vw,6rem)]">{site.name}</h1>
+          <p className="hidden border border-ink px-3 py-1.5 font-mono text-xs leading-snug md:block">
+            Sydney{" "}
             <SydneyClock />
           </p>
         </div>
         <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed sm:text-xl">
           {site.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>
+              <Typed speed={11}>{paragraph}</Typed>
+            </p>
           ))}
         </div>
-        <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-semibold">
+        <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm">
           <TextLink href={withBasePath(site.resume)}>Résumé (PDF)</TextLink>
           <TextLink href={site.github}>GitHub</TextLink>
           <TextLink href={site.linkedin}>LinkedIn</TextLink>
