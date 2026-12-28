@@ -1,9 +1,19 @@
+import type { ReactNode } from "react";
+
 import { type Project, projects } from "@/app/data/projects";
 
 import Figure from "../figure";
 import TextLink from "../link";
+import Sticker from "../sticker";
+import { Apple, Blocks, Receipt } from "../sticker-art";
 
-/** The project text with its headline result in bold. */
+const stickers: Record<string, ReactNode> = {
+  "Tetris bot": <Blocks />,
+  LedgerMind: <Receipt />,
+  "Calorie tracker": <Apple />,
+};
+
+/** The project text with its headline result in bold and marked with highlighter. */
 function Text({ project }: { project: Project }) {
   const { text, highlight } = project;
   const at = highlight ? text.indexOf(highlight) : -1;
@@ -11,7 +21,7 @@ function Text({ project }: { project: Project }) {
   return (
     <>
       {text.slice(0, at)}
-      <strong className="font-semibold">{highlight}</strong>
+      <strong className="marker marker-in font-semibold">{highlight}</strong>
       {text.slice(at + highlight.length)}
     </>
   );
@@ -40,7 +50,7 @@ export default function Projects() {
     <>
       <ul className="space-y-14 sm:space-y-20">
         {featured.map((project) => (
-          <li key={project.title} className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center">
+          <li key={project.title} className="plays grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center">
             {project.image && (
               <Figure
                 src={project.image}
@@ -52,9 +62,10 @@ export default function Projects() {
               />
             )}
             {!project.image && project.stat && (
-              <p className="flex flex-col justify-center bg-(--folder) px-6 py-10 sm:px-10 sm:py-14">
-                <span className="display text-8xl sm:text-[10rem]">{project.stat.value}</span>
-                <span className="mt-3 text-lg">{project.stat.label}</span>
+              <p className="error-bar relative flex flex-col justify-center bg-(--folder) px-6 py-10 sm:px-10 sm:py-14">
+                <span className="error-fill" aria-hidden="true" />
+                <span className="display relative text-8xl sm:text-[10rem]">{project.stat.value}</span>
+                <span className="relative mt-3 text-lg">{project.stat.label}</span>
               </p>
             )}
             <div>
@@ -64,8 +75,13 @@ export default function Projects() {
         ))}
       </ul>
       <ul className="mt-14 grid gap-x-10 gap-y-10 border-t-2 border-ink pt-8 sm:mt-20 md:grid-cols-3">
-        {rest.map((project) => (
-          <li key={project.title}>
+        {rest.map((project, i) => (
+          <li key={project.title} className="plays">
+            {stickers[project.title] && (
+              <Sticker tilt={[-8, 5, 9][i % 3]} className="mb-4 w-22">
+                {stickers[project.title]}
+              </Sticker>
+            )}
             <Details project={project} />
           </li>
         ))}

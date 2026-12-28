@@ -21,7 +21,7 @@ export default function Figure({
   effect?: "render";
 }) {
   return (
-    <div className={`relative overflow-hidden bg-white ${effect === "render" ? "render-in" : ""}`}>
+    <div className={`relative overflow-hidden bg-white ${effect === "render" ? "render-in rerender" : ""}`}>
       <AssetImage
         src={src}
         alt={alt}

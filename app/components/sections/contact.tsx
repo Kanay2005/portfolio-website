@@ -8,7 +8,7 @@ import { Postage } from "../marks";
 /** A postcard: message on the left, address and stamp on the right. */
 export default function Contact() {
   return (
-    <div className="grid gap-8 border-2 border-ink p-6 sm:p-10 md:grid-cols-2">
+    <div className="postcard grid gap-8 border-2 border-ink p-6 sm:p-10 md:grid-cols-2">
       <div className="border-b-2 border-dashed border-rule pb-8 md:border-r-2 md:border-b-0 md:pr-10 md:pb-0">
         <p className="text-2xl leading-snug font-semibold tracking-tight sm:text-3xl">The quickest way to reach me is email.</p>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">

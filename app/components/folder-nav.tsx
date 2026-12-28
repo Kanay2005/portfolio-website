@@ -36,7 +36,7 @@ export default function FolderNav() {
               className="tab nav-tab"
               style={{ "--folder": folder.color } as CSSProperties}
             >
-              {folder.label}
+              <span className="brush">{folder.label}</span>
             </Link>
           );
         })}

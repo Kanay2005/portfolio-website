@@ -15,7 +15,7 @@ export default function TextLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`underline decoration-blue decoration-2 underline-offset-4 transition-all duration-200 hover:text-blue hover:decoration-3 focus-visible:decoration-3 ${className}`}
+      className={`marker marker-link underline decoration-blue decoration-2 underline-offset-4 ${className}`}
     >
       {children}
       {external && <span className="sr-only"> (opens in new tab)</span>}

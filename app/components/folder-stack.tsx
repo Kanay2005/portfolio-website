@@ -11,9 +11,10 @@ const OPEN_MS = 480;
 /**
  * The home page's stack of folders. Each is a plain link to its page; on a
  * normal click the folder first slides up to the top while the ones in front
- * of it drop away. `items` are the things poking out of each folder.
+ * of it drop away. `items` are the things poking out of each
+ * folder and `stickers` the ones stuck to its front.
  */
-export default function FolderStack({ items }: { items: ReactNode[] }) {
+export default function FolderStack({ items, stickers }: { items: ReactNode[]; stickers: ReactNode[] }) {
   const router = useRouter();
   const [opening, setOpening] = useState<{ index: number; rise: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -39,6 +40,7 @@ export default function FolderStack({ items }: { items: ReactNode[] }) {
           <Link
             key={folder.slug}
             href={href}
+            draggable={false}
             onClick={(event) => open(event, i, href)}
             className="folder"
             style={
@@ -53,10 +55,13 @@ export default function FolderStack({ items }: { items: ReactNode[] }) {
               {items[i]}
             </span>
             <span className="tab folder-tab">
-              <span className="folder-label">{folder.label}</span>
+              <span className="folder-label brush">{folder.label}</span>
             </span>
             <span className="folder-front">
-              <span className="folder-summary">{folder.summary}</span>
+              <span className="folder-summary">
+                <span className="marker">{folder.summary}</span>
+              </span>
+              {stickers[i]}
             </span>
           </Link>
         );
